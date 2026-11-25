@@ -609,6 +609,10 @@ a.tag:hover { color: var(--accent); }
 .gl-entry dt { font-weight: 700; font-size: 1.05em; margin-bottom: .3rem; }
 .gl-entry dd { margin: 0; color: var(--text-soft); line-height: 1.6; }
 .gl-uses { font-size: .82em; color: var(--muted); margin: .5rem 0 0; }
+.gl-source { font-size: .82em; color: var(--muted); margin: .45rem 0 0; }
+.gl-source a { color: var(--muted); }
+.gl-source a:hover { color: var(--accent); }
+.gloss-src { font-size: .8em; color: var(--muted); margin: .5rem 0 0; }
 .gl-uses a { font-weight: 600; text-decoration: none; }
 .gl-uses a:hover { text-decoration: underline; }
 .tag-corrected { color: var(--warn-ink); }

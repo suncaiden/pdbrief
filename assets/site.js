@@ -78,6 +78,12 @@
     hidePop();
     popTerm.textContent = btn.getAttribute("data-term") || "";
     popDef.textContent = btn.getAttribute("data-def") || "";
+    var popSrc = document.getElementById("gloss-pop-src");
+    if (popSrc) {
+      var src = btn.getAttribute("data-src") || "";
+      popSrc.textContent = src ? "Source: " + src : "";
+      popSrc.hidden = !src;
+    }
     var more = document.getElementById("gloss-pop-link");
     if (more) more.setAttribute("href", "/glossary/#term-" + (btn.getAttribute("data-slug") || ""));
     pop.hidden = false;

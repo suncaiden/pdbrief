@@ -4,31 +4,45 @@ title: Glossary
 
 ## Alpha-synuclein
 
-A protein that every human brain makes. In Parkinson's disease it misfolds into the wrong shape and clumps together inside nerve cells. Most researchers now think these clumps are central to how the disease starts and spreads, which is why so many experimental treatments try to target this one protein.
+A synuclein that is a major component of Lewy bodies and plays a role in synucleinopathies, neurodegeneration and neuroprotection.
+
+Source: [MeSH, National Library of Medicine](https://meshb.nlm.nih.gov/record/ui?ui=D051844)
 
 ## Biomarker
 
-Something measurable in the body, whether in blood, spinal fluid, skin or on a scan, that tells you about a disease. A good biomarker can show whether someone has a condition, how far it has advanced, or whether a drug is working. Parkinson's has historically lacked good biomarkers, which has made trials slow and expensive.
+A biological molecule found in blood, other body fluids, or tissues that is a sign of a normal or abnormal process, or of a condition or disease. A biomarker may be used to see how well the body responds to a treatment for a disease or condition. Also called molecular marker and signature molecule.
+
+Source: [NCI Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/biomarker)
 
 ## Blinding
 
-Keeping people in a trial from knowing who got the real treatment and who got the placebo. In a double-blind trial neither the participants nor the doctors assessing them know. This matters a lot in Parkinson's, because simply expecting to improve can make movement better for a while.
+A type of study in which the patients (single-blinded) or the patients and their doctors (double-blinded) do not know which drug or treatment is being given. The opposite of a blinded study is an open label study.
+
+Source: [NCI Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/blinded-study)
 
 ## Cerebrospinal fluid
 
-The clear liquid that surrounds the brain and spinal cord, collected through a lumbar puncture in the lower back. Because it is in direct contact with the brain, it carries chemical signals that blood does not, which makes it valuable for research even though collecting it is uncomfortable.
+The fluid that flows in and around the hollow spaces of the brain and spinal cord, and between two of the meninges (the thin layers of tissue that cover and protect the brain and spinal cord). Cerebrospinal fluid is made by tissue called the choroid plexus in the ventricles (hollow spaces) in the brain. Also called CSF.
+
+Source: [NCI Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/cerebrospinal-fluid)
 
 ## Cohort study
 
-A study that follows a defined group of people over time and observes what happens, without assigning anyone to a treatment. Cohort studies are excellent for spotting patterns and generating ideas, but they cannot prove that one thing caused another.
+A research study that compares a particular outcome (such as lung cancer) in groups of individuals who are alike in many ways but differ by a certain characteristic (for example, female nurses who smoke compared with those who do not smoke).
+
+Source: [NCI Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/cohort-study)
 
 ## Confidence interval
 
-The range of values that the true answer is likely to fall within, given the data collected. A narrow interval means the estimate is precise; a wide one means the study could not pin the answer down. Confidence intervals are usually more informative than a single headline number.
+A range of values for a variable of interest, e.g., a rate, constructed so that this range has a specified probability of including the true value of the variable.
+
+Source: [MeSH, National Library of Medicine](https://meshb.nlm.nih.gov/record/ui?ui=D016001)
 
 ## DAT scan
 
-A brain scan that shows how much dopamine-handling machinery survives in a person's brain. It is used mainly to distinguish Parkinson's from conditions that look similar, such as essential tremor. It confirms dopamine cell loss but does not, on its own, say which disease caused it.
+A dopamine active transporter (DaT) scan can help diagnose PD, but it can’t distinguish PD from atypical Parkinsonism.
+
+Source: [National Institute of Neurological Disorders and Stroke](https://www.ninds.nih.gov/health-information/disorders/parkinsons-disease)
 
 ## Disease-modifying treatment
 
@@ -36,47 +50,69 @@ A treatment that slows, stops, or reverses the underlying damage of a disease ra
 
 ## Dopamine
 
-A chemical messenger that nerve cells use to communicate. Among many other jobs, it lets the brain produce smooth, well-timed movement. Parkinson's symptoms appear as the cells that make dopamine die off, and most current medicines work by replacing or mimicking it.
+Dopamine is a chemical messenger that sends signals in the brain to produce smooth, purposeful movements.
+
+Source: [National Institute of Neurological Disorders and Stroke](https://www.ninds.nih.gov/health-information/disorders/parkinsons-disease)
 
 ## Effect size
 
-How big a difference a treatment actually made, as opposed to whether the difference was statistically detectable. A result can be statistically solid and still too small for a patient to notice, which is why effect size deserves as much attention as the p-value.
+A measure or estimate of the observed or expected change in an outcome as a result of an intervention.
+
+Source: [NCI Thesaurus](https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C209463), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## GBA1
 
-A gene that, when altered, is one of the most common genetic risk factors for Parkinson's. It carries instructions for an enzyme that helps cells clear out waste, including misfolded alpha-synuclein. People with GBA1 variants tend to develop the disease somewhat earlier and progress somewhat faster.
+The GBA1 gene provides instructions for making an enzyme called lysosomal acid glucosylceramidase. Changes in the GBA1 gene are also associated with Parkinson’s disease and parkinsonism, which are similar disorders that affect movement.
+
+Source: [MedlinePlus, National Library of Medicine](https://medlineplus.gov/genetics/gene/gba1/)
 
 ## GLP-1 receptor agonist
 
-A class of drug originally developed for type 2 diabetes and now widely used for weight loss, including semaglutide and exenatide. They also act on receptors in the brain, which is why researchers have spent more than a decade testing whether they might protect nerve cells in Parkinson's.
+Compounds that stimulate the activity of glucagon-like peptide-1 receptor. Glucagon-like peptide-1 receptor agonists are used to treat type 2 diabetes and obesity.
+
+Source: [MeSH, National Library of Medicine](https://meshb.nlm.nih.gov/record/ui?ui=D000097789)
 
 ## Levodopa
 
-The main medicine for Parkinson's, in use since the late 1960s. The brain converts it into dopamine, which restores movement remarkably well, particularly in the early years. It treats symptoms only — it does not slow the underlying loss of nerve cells.
+The naturally occurring form of dihydroxyphenylalanine and the immediate precursor of dopamine. Unlike dopamine itself, it can be taken orally and crosses the blood-brain barrier. It is rapidly taken up by dopaminergic neurons and converted to dopamine. It is used for the treatment of parkinsonian disorders and is usually given with agents that inhibit its conversion to dopamine outside of the central nervous system.
+
+Source: [MeSH, National Library of Medicine](https://meshb.nlm.nih.gov/record/ui?ui=D007980)
 
 ## Lewy body
 
-A dense clump of protein, mostly alpha-synuclein, found inside nerve cells in the brains of people with Parkinson's. They were first described in 1912 and remain one of the defining features pathologists look for after death.
+Damaged brain cells in most people with PD have Lewy bodies, abnormal clumps of a protein called alpha-synuclein.
+
+Source: [National Institute of Neurological Disorders and Stroke](https://www.ninds.nih.gov/health-information/disorders/parkinsons-disease)
 
 ## LRRK2
 
-A gene whose variants are the most common known genetic cause of inherited Parkinson's, and a major drug target. Several companies are testing drugs that quiet down overactive LRRK2, on the theory that this could slow the disease in people who carry these variants — and perhaps in others too.
+The LRRK2 gene provides instructions for making a protein called dardarin. The LRRK2 gene is active in the brain and other tissues throughout the body. Researchers have identified more than 100 LRRK2 gene mutations in families with late-onset Parkinson’s disease (the most common form of the disorder, which appears after age 50).
+
+Source: [MedlinePlus, National Library of Medicine](https://medlineplus.gov/genetics/gene/lrrk2/)
 
 ## Meta-analysis
 
-A study of studies. Researchers pool the results of many separate trials to get a more reliable overall answer than any one of them could give. A meta-analysis is only as good as the studies it draws on.
+A process that analyzes data from different studies done about the same subject. The results of a meta-analysis are usually stronger than the results of any study by itself.
+
+Source: [NCI Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/meta-analysis)
 
 ## MDS-UPDRS
 
-The standard rating scale used to measure Parkinson's severity, covering daily experiences, motor examination, and complications of treatment. Higher scores mean more severe disease. Almost every clinical trial reports its results using this scale, so it is worth recognising the name.
+A standardized rating scale developed and copyrighted by the Movement Disorders Society in 2008 […] which is used to evaluate the severity of an individual’s Parkinson’s disease symptoms. This instrument contains four parts consisting of non-motor and motor experiences in daily living, a motor examination and an assessment of motor complications which is completed during an interview and physical examination. Each symptom is rated on a scale of 0-4 with 0 being normal and 4 being severe.
+
+Source: [NCI Thesaurus](https://evsexplore.semantics.cancer.gov/evsexplore/concept/ncit/C100769), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), journal citation left out
 
 ## Motor symptoms
 
-The movement-related features of Parkinson's: slowness, stiffness, tremor, and problems with balance and walking. These are what most people picture when they think of the condition, and what current medicines treat best.
+In medicine, having to do with the movement of body parts.
+
+Source: [NCI Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/motor)
 
 ## Neuroprotection
 
-Protecting nerve cells from dying. A neuroprotective treatment for Parkinson's would keep the remaining dopamine cells alive for longer. Many candidates have looked promising in animals and then failed in people.
+The physiological processes and techniques used by the body to prevent neuronal injury and degeneration in the central nervous system following acute disorders or as a result of chronic neurodegenerative diseases.
+
+Source: [MeSH, National Library of Medicine](https://meshb.nlm.nih.gov/record/ui?ui=D000066829)
 
 ## Non-motor symptoms
 
@@ -84,47 +120,69 @@ Everything about Parkinson's that is not movement: constipation, loss of smell, 
 
 ## Open-label
 
-A study in which everyone knows who is getting the treatment. Open-label studies are useful for checking safety and practicality, but their results on symptoms should be treated cautiously, because knowing you are on a drug can change how you feel and how an assessor scores you.
+A type of study in which both the health providers and the patients are aware of the drug or treatment being given. Also called nonblinded.
+
+Source: [NCI Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/open-label-study)
 
 ## Peer review
 
-The process where independent experts examine a study before a journal publishes it, checking the methods and conclusions. It filters out a good deal of weak work, but it is not a guarantee of truth — plenty of peer-reviewed findings later fail to hold up.
+The process by which original articles and grants written by researchers are evaluated for technical and scientific quality and correctness by other experts in the same field.
+
+Source: [NCI Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/peer-review-process)
 
 ## Phase 2 trial
 
-A mid-stage trial, usually a few dozen to a few hundred people, designed to look for early signs that a treatment works and to refine the dose. Encouraging phase 2 results are common, and most of them don't survive a phase 3 trial.
+A study that tests whether a new treatment works for a certain type of cancer or other disease (for example, whether it shrinks a tumor or improves blood test results). Phase 2 clinical trials may also provide more information about the safety of the new treatment and how the treatment affects the body. Also called phase II clinical trial.
+
+Source: [NCI Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/phase-2-clinical-trial)
 
 ## Phase 3 trial
 
-A large, long, rigorous trial, often hundreds of participants across many hospitals, designed to give a definitive answer about whether a treatment works. This is the evidence regulators require before approving a drug.
+A study that tests the safety and how well a new treatment works compared with a standard treatment. For example, phase 3 clinical trials may compare which group of patients has better survival rates or fewer side effects. In most cases, treatments move into phase 3 clinical trials only after they meet the goals of phase 1 and phase 2 clinical trials. Phase 3 clinical trials may include hundreds of people. Also called phase III clinical trial.
+
+Source: [NCI Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/phase-3-clinical-trial)
 
 ## Placebo
 
-A dummy treatment with no active ingredient, given so that its effect can be compared against the real thing. Parkinson's is notable for unusually strong placebo responses: the expectation of benefit can itself trigger dopamine release, producing real, measurable improvement.
+An inactive substance or other intervention that looks the same as, and is given the same way as, an active drug or treatment being tested. The effects of the active drug or other intervention are compared to the effects of the placebo.
+
+Source: [NCI Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/placebo)
 
 ## Preprint
 
-A study posted publicly by its authors before peer review. Preprints spread findings quickly, which is valuable, but they have not yet been checked by independent experts, so their claims deserve extra caution.
+Scientific manuscript made available prior to peer review.
+
+Source: [MeSH, National Library of Medicine](https://meshb.nlm.nih.gov/record/ui?ui=D000076942)
 
 ## Primary endpoint
 
-The single main question a trial commits to answering, chosen before the trial starts. If a trial misses its primary endpoint, it has failed, regardless of how many other encouraging numbers appear elsewhere in the results.
+The main result that is measured at the end of a study to see if a given treatment worked (e.g., the number of deaths or the difference in survival between the treatment group and the control group). What the primary endpoint will be is decided before the study begins.
+
+Source: [NCI Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/primary-endpoint)
 
 ## Prodromal
 
-The stage before a disease is diagnosable, when subtle changes have begun but the defining symptoms have not appeared. The Parkinson's prodrome can last a decade or more and may involve loss of smell, constipation, and acting out dreams during sleep.
+Clinical or physiological indicators that precede the onset of disease.
+
+Source: [MeSH, National Library of Medicine](https://meshb.nlm.nih.gov/record/ui?ui=D062706)
 
 ## P-value
 
-A number describing how likely it is that a result this striking could have appeared by chance alone if the treatment did nothing. Below 0.05 is the traditional threshold for calling a result statistically significant, though that cut-off is only a convention.
+A term in statistics. It helps show whether a difference found between groups that are being compared is due to chance. A small p-value usually means that the difference between groups is not due to chance alone, but is due to some other factor, such as a treatment one of the groups received. A large p-value usually means that the difference between groups is probably due to chance alone.
+
+Source: [NCI Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/p-value)
 
 ## Randomised controlled trial
 
-A study in which participants are assigned to treatment or comparison groups purely by chance. Randomising evens out the differences between groups, which is what makes this design the most reliable way to find out whether a treatment truly works.
+A study in which the participants are divided by chance into separate groups that compare different treatments or other interventions. Using chance to divide people into groups means that the groups will be similar and that the effects of the treatments they receive can be compared more fairly. At the time of the trial, it is not known which treatment is best.
+
+Source: [NCI Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/randomized-clinical-trial)
 
 ## REM sleep behaviour disorder
 
-A sleep condition in which people physically act out their dreams, sometimes violently, because the paralysis that normally accompanies dreaming fails. It is one of the strongest known warning signs of future Parkinson's or a related condition, often appearing many years ahead of any movement symptoms.
+A disorder characterized by episodes of vigorous and often violent motor activity during REM sleep. The affected individual may inflict self injury or harm others, and is difficult to awaken from this condition. Episodes are usually followed by a vivid recollection of a dream that is consistent with the aggressive behavior. This condition primarily affects adult males.
+
+Source: [MeSH, National Library of Medicine](https://meshb.nlm.nih.gov/record/ui?ui=D020187)
 
 ## Seed amplification assay
 
@@ -132,28 +190,42 @@ A laboratory test that takes a sample from a person, adds normal alpha-synuclein
 
 ## Statistical significance
 
-A finding is called statistically significant when it is unlikely to have arisen by chance. It says nothing about whether the finding is large, useful or meaningful to a patient, and the two ideas get mixed up all the time.
+Describes a mathematical measure of difference between groups. The difference is said to be statistically significant if it is greater than what might be expected to happen by chance alone. Also called significant.
+
+Source: [NCI Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/statistically-significant)
 
 ## Substantia nigra
 
-A small, dark-pigmented area deep in the brain that houses most of the dopamine-producing cells lost in Parkinson's. Its name is Latin for "black substance". By the time motor symptoms appear, a substantial share of these cells is already gone.
+The black substance in the ventral midbrain or the nucleus of cells containing the black substance. These cells produce dopamine, an important neurotransmitter in regulation of the sensorimotor system and mood. The dark colored melanin is a by-product of dopamine synthesis.
+
+Source: [MeSH, National Library of Medicine](https://meshb.nlm.nih.gov/record/ui?ui=D013378)
 
 ## Symptomatic treatment
 
-A treatment that eases symptoms without changing the course of the disease. Levodopa is the classic example: it can transform how someone feels and moves, while the underlying cell loss continues.
+Care given to help relieve the symptoms of a disease, such as cancer, and the side effects caused by treatment of the disease. Symptom management may help a person feel more comfortable, but it does not treat or cure the disease. It may involve taking certain medicines to relieve pain or nausea or using guided imagery or deep breathing exercises to reduce stress or anxiety. Symptom management is one aspect of palliative care and supportive care.
+
+Source: [NCI Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/symptom-management)
 
 ## Parkinson's disease
 
-A progressive condition in which nerve cells that produce dopamine gradually die, mostly in a small brain region called the substantia nigra. It causes slowness, stiffness, tremor and balance problems, along with a wide range of non-movement symptoms. It affects roughly one in a hundred people over 60, and there is currently no treatment that stops or reverses it.
+Parkinson’s disease (PD) is a disorder of the nervous system that affects movement and gets worse over time. It causes nerve cells in parts of the brain to weaken, become damaged, and die.
+
+Source: [National Institute of Neurological Disorders and Stroke](https://www.ninds.nih.gov/health-information/disorders/parkinsons-disease)
 
 ## Drug repurposing
 
-Testing a medicine already approved for one condition to see whether it helps with another. Because the drug's safety is already established in large numbers of people, repurposing can move faster and cost far less than developing something new from scratch.
+The deliberate and methodical practice of finding new applications for existing drugs.
+
+Source: [MeSH, National Library of Medicine](https://meshb.nlm.nih.gov/record/ui?ui=D058492)
 
 ## Expression of concern
 
-A public notice a journal attaches to a paper when a serious question has been raised about it but the investigation is not finished. It is not a retraction and it does not mean the findings are wrong; it means readers should know the paper is under review before relying on it. If the concern is resolved the notice is withdrawn, and if it is not the paper may be corrected or retracted.
+A notification about the integrity of a published article that is typically written by an editor and should be labelled prominently in the item title. It is the responsibility of the editor to initiate appropriate investigative procedures, discover the outcome of the investigation, and notify readers of that outcome in a subsequent published item. The outcome may require the publication of a retraction notice.
+
+Source: [MeSH, National Library of Medicine](https://meshb.nlm.nih.gov/record/ui?ui=D000075742)
 
 ## Good clinical practice
 
-The international rules governing how clinical trials must be run: how consent is taken, how data is recorded and checked, and who is accountable for each step. Regulators inspect trial sites against these rules. Findings are graded, and a "critical" finding means a problem serious enough to put participants' rights or the reliability of the data in question.
+An international set of guidelines that helps make sure that the results of a clinical trial are reliable and that the patients are protected. Good Clinical Practice covers the way a clinical trial is designed, conducted, performed, monitored, audited, recorded, analyzed, and reported. Also called GCP.
+
+Source: [NCI Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/good-clinical-practice)

@@ -368,9 +368,10 @@ def inline(text):
             if RENDERING not in seen:
                 seen.append(RENDERING)
         return stash(
-            '<button type="button" class="gloss" data-term="%s" data-def="%s" '
+            '<button type="button" class="gloss" data-term="%s" data-def="%s" data-src="%s" '
             'data-slug="%s" aria-expanded="false" aria-controls="gloss-pop">%s</button>'
-            % (esc(entry["term"]), esc(entry["definition"]), esc(entry["slug"]), shown))
+            % (esc(entry["term"]), esc(entry["definition"]), esc(entry["source_name"]),
+               esc(entry["slug"]), shown))
     text = re.sub(r"\{\{([^}]+)\}\}", gloss_sub, text)
 
     text = emphasis(text)
@@ -701,6 +702,7 @@ if(t==='dark'){var m=document.getElementById('theme-color');if(m)m.setAttribute(
 <div class="gloss-pop" id="gloss-pop" role="dialog" aria-labelledby="gloss-pop-term" aria-live="polite" hidden>
   <p class="gloss-term" id="gloss-pop-term"></p>
   <p class="gloss-def" id="gloss-pop-def"></p>
+  <p class="gloss-src" id="gloss-pop-src" hidden></p>
   <p class="gloss-more"><a id="gloss-pop-link" href="/glossary/">See it in the glossary</a></p>
   <button type="button" class="gloss-close" id="gloss-close" aria-label="Close definition">&times;</button>
 </div>
@@ -817,11 +819,19 @@ def load_glossary():
         if not m:
             continue
         term = m.group(1).strip()
-        definition = plain_text(block[m.end():])
+        # A "Source:" line credits where the definition is quoted from.
+        lines = block[m.end():].strip().splitlines()
+        sources = [l.strip()[len("Source:"):].strip() for l in lines if l.strip().startswith("Source:")]
+        definition = plain_text("\n".join(l for l in lines if not l.strip().startswith("Source:")))
         if not definition:
             warn("Glossary term '%s' has no definition under it." % term)
             continue
-        entry = {"term": term, "definition": definition, "slug": slugify(term)}
+        entry = {"term": term, "definition": definition, "slug": slugify(term),
+                 "source": sources[0] if sources else "",
+                 # the pop-up names the source: the first link's text, or the plain line
+                 "source_name": (re.match(r"\[([^\]]+)\]", sources[0]).group(1)
+                                 if sources and sources[0].startswith("[")
+                                 else plain_text(sources[0]) if sources else "")}
         if any(e["slug"] == entry["slug"] for e in entries):
             warn("The glossary defines '%s' twice. Only the first definition is used." % term)
             continue
@@ -1734,8 +1744,10 @@ def build_glossary(cfg, entries):
     jump = "".join('<a href="#letter-%s">%s</a>' % (k, k) for k in sorted(groups))
     blocks = []
     for letter in sorted(groups):
-        items = "".join('<div class="gl-entry" id="term-%s"><dt>%s</dt><dd>%s%s</dd></div>'
-                        % (e["slug"], esc(e["term"]), inline(e["definition"]), gl_uses(e))
+        items = "".join('<div class="gl-entry" id="term-%s"><dt>%s</dt><dd>%s%s%s</dd></div>'
+                        % (e["slug"], esc(e["term"]), inline(e["definition"]),
+                           ('<p class="gl-source">Source: %s</p>' % inline(e["source"]))
+                           if e["source"] else "", gl_uses(e))
                         for e in groups[letter])
         blocks.append('<section class="gl-group"><h2 id="letter-%s" class="gl-letter">%s</h2>'
                       '<dl class="gl-list">%s</dl></section>' % (letter, letter, items))

@@ -1,7 +1,7 @@
 ---
 # Figures verified against the paper (PMC10627170) on 2 September 2026.
 title: "A spinal fluid test that spots Parkinson's before diagnosis"
-date: "2026-09-05"
+date: "2026-11-08"
 slug: "spinal-fluid-test-parkinsons"
 summary: "A test that detects misfolded alpha-synuclein in spinal fluid identified Parkinson's in 88% of people who had it, and was positive in most people who had warning signs but no diagnosis. It's the closest anyone has come to a biological test for the disease."
 topics: [Biomarkers, Diagnosis, Early Detection]
@@ -15,9 +15,9 @@ papers:
 draft: true
 ---
 
-For sixty years, diagnosing {{Parkinson's disease|Parkinson's}} has come down to a doctor watching how you move. There's no blood test for it, and no scan that settles the question. A neurologist takes a history, examines you, watches how you respond to medication and makes a judgement. In a meaningful share of cases that judgement turns out to be wrong.
+As of now, there is no available blood test or scan that can reliably diagnose Parkinson's. A neurologist takes your medical history, examines you, gives you a medication trial, makes a judgement. In a substantial proportion of cases, often cited to be above 10%, that judgement can turn out to be wrong.
 
-This study is a serious attempt to change that. Researchers ran a laboratory test on {{cerebrospinal fluid}} from more than a thousand people and asked a simple question: can we detect the disease itself, rather than the symptoms it causes?
+In this study, researchers ran a test on {{cerebrospinal fluid}} from more than a thousand people and asked a simple question: can we detect the disease itself rather than the symptoms it causes?
 
 :::key
 The test correctly identified 87.7% of people already diagnosed with Parkinson's, and was negative in 96.3% of healthy volunteers. In a small group who had warning signs but no diagnosis, 44 of 51 tested positive, suggesting it can see the disease coming.

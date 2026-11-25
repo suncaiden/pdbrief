@@ -44,10 +44,6 @@ A dopamine active transporter (DaT) scan can help diagnose PD, but it can’t di
 
 Source: [National Institute of Neurological Disorders and Stroke](https://www.ninds.nih.gov/health-information/disorders/parkinsons-disease)
 
-## Disease-modifying treatment
-
-A treatment that slows, stops, or reverses the underlying damage of a disease rather than just easing the symptoms. No disease-modifying treatment for Parkinson's has yet been proven to work, and finding one is the central goal of most current research.
-
 ## Dopamine
 
 Dopamine is a chemical messenger that sends signals in the brain to produce smooth, purposeful movements.
@@ -114,10 +110,6 @@ The physiological processes and techniques used by the body to prevent neuronal 
 
 Source: [MeSH, National Library of Medicine](https://meshb.nlm.nih.gov/record/ui?ui=D000066829)
 
-## Non-motor symptoms
-
-Everything about Parkinson's that is not movement: constipation, loss of smell, disrupted sleep, low blood pressure on standing, anxiety, depression, pain, and changes in thinking and memory. Patients often rate these as having a greater effect on daily life than the movement symptoms, and they are less well treated.
-
 ## Open-label
 
 A type of study in which both the health providers and the patients are aware of the drug or treatment being given. Also called nonblinded.
@@ -183,10 +175,6 @@ Source: [NCI Dictionary of Cancer Terms](https://www.cancer.gov/publications/dic
 A disorder characterized by episodes of vigorous and often violent motor activity during REM sleep. The affected individual may inflict self injury or harm others, and is difficult to awaken from this condition. Episodes are usually followed by a vivid recollection of a dream that is consistent with the aggressive behavior. This condition primarily affects adult males.
 
 Source: [MeSH, National Library of Medicine](https://meshb.nlm.nih.gov/record/ui?ui=D020187)
-
-## Seed amplification assay
-
-A laboratory test that takes a sample from a person, adds normal alpha-synuclein protein, and sees whether anything in that sample causes the added protein to misfold and clump. If it does, misfolded alpha-synuclein was present. The test amplifies a tiny signal into a readable one, much as a PCR test does for viral genetic material.
 
 ## Statistical significance
 

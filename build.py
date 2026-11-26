@@ -360,7 +360,9 @@ def inline(text):
             return stash(shown)
         entry = GLOSSARY.get(key)
         if not entry:
-            warn("Glossary term '%s' is used in an article but not defined in content/glossary.md" % term)
+            warn("\u201c%s\u201d is marked to pop up an explanation, but the glossary has no "
+                 "entry for it, so readers just see the words. In the writing desk, click the "
+                 "word and choose Remove the explanation." % term)
             return stash(shown)
         GLOSSARY_USED.add(key)
         if RENDERING is not None:
@@ -2231,21 +2233,30 @@ def serve():
         print("  Could not find a free port between 8000 and 8019.")
         return 1
 
-    self_path = os.path.abspath(__file__)
-    self_stamp = os.path.getmtime(self_path)
+    # The generator and the writing desk are both code already loaded into
+    # this process, so a change to either needs a restart, not just a rebuild.
+    code_paths = [os.path.abspath(__file__), os.path.join(ROOT, "admin.py")]
+
+    def code_stamps():
+        stamps = []
+        for path in code_paths:
+            try:
+                stamps.append(os.path.getmtime(path))
+            except OSError:
+                stamps.append(None)
+        return stamps
+
+    code_stamp = code_stamps()
 
     def watcher():
         last = snapshot()
         while True:
             time.sleep(1)
-            # Editing the generator itself needs a fresh process, because the
-            # old code is already loaded into memory. Restart in place.
-            try:
-                if os.path.getmtime(self_path) != self_stamp:
-                    print("  build.py changed — restarting the preview…")
-                    os.execv(sys.executable, [sys.executable] + sys.argv)
-            except OSError:
-                pass
+            # Editing the generator or the desk needs a fresh process, because
+            # the old code is already loaded into memory. Restart in place.
+            if code_stamps() != code_stamp:
+                print("  The site's code changed — restarting the preview…")
+                os.execv(sys.executable, [sys.executable] + sys.argv)
             now = snapshot()
             if now != last:
                 last = now

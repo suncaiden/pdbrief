@@ -323,12 +323,18 @@ def _render_preview(payload):
                                 "soon as you push.")
         except Exception:
             pass
-    elif not all(str(p.get("doi") or p.get("url") or "").strip() for p in papers):
+    # Its own check: it used to hang off the date check above, so a published
+    # issue with a date never got this warning.
+    if papers and not all(str(p.get("doi") or p.get("url") or "").strip() for p in papers):
         warnings.append("A study has no DOI, so readers cannot follow a link to it.")
+
+    # The drawing that goes with this issue, if one has been made for its address.
+    art = build.issue_art(build.slugify(str(meta.get("slug") or meta.get("title") or "")))
 
     return {
         "html": html,
         "papers_html": build.paper_block(papers),
+        "art_html": ('<figure class="issue-art">%s</figure>' % art) if art else "",
         "words": words,
         "minutes": max(1, round(words / 200.0)),
         "warnings": warnings,
@@ -521,7 +527,8 @@ def add_glossary_term(payload):
 
 
 # --------------------------------------------------------------------------
-# Request handling, called from build.serve()
+# Request handling, called from build.serve(), whose handler already marks
+# every response no-store.
 # --------------------------------------------------------------------------
 
 def _send(handler, obj, status=200):
@@ -529,7 +536,6 @@ def _send(handler, obj, status=200):
     handler.send_response(status)
     handler.send_header("Content-Type", "application/json; charset=utf-8")
     handler.send_header("Content-Length", str(len(payload)))
-    handler.send_header("Cache-Control", "no-store")
     handler.end_headers()
     handler.wfile.write(payload)
 
@@ -544,7 +550,6 @@ def _send_file(handler, name):
     handler.send_response(200)
     handler.send_header("Content-Type", TYPES.get(os.path.splitext(name)[1], "text/plain"))
     handler.send_header("Content-Length", str(len(data)))
-    handler.send_header("Cache-Control", "no-store")
     handler.end_headers()
     handler.wfile.write(data)
 

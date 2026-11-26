@@ -1067,6 +1067,7 @@
       $("prev-body").innerHTML = res.html ||
         '<p style="color:var(--muted)">Your writing will appear here as you type.</p>';
       $("prev-papers").innerHTML = res.papers_html || "";
+      $("prev-art").innerHTML = res.art_html || "";
       $("body-count").textContent = res.words + " words, about " + res.minutes + " minutes to read";
       $("length-stat").textContent = res.words + " words, about " + res.minutes +
         " minutes to read. Most issues run between 600 and 1,400 words.";

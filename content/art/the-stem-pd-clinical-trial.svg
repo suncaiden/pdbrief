@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" data-thumb="360 10 300 280">
+  <style>.k{stroke:#17150f}.a{stroke:#2f4560}.f{fill:#fff}.s{fill:#e6ebf1}.af{fill:#2f4560}.kf{fill:#17150f}svg{fill:none;stroke-linecap:round;stroke-linejoin:round}</style>
+  <!-- The dish, full of young cells -->
+  <path class="k s" stroke-width="6" d="M70,200 A120,40 0 0 0 310,200 V222 A120,40 0 0 1 70,222 Z"/>
+  <ellipse class="k f" stroke-width="6" cx="190" cy="200" rx="120" ry="40"/>
+  <g class="k" stroke-width="4">
+    <circle class="f" cx="140" cy="196" r="13"/><circle class="f" cx="170" cy="186" r="12"/>
+    <circle class="f" cx="200" cy="206" r="14"/><circle class="f" cx="232" cy="190" r="12"/>
+    <circle class="f" cx="160" cy="214" r="11"/><circle class="f" cx="258" cy="208" r="11"/>
+  </g>
+  <g class="af"><circle cx="140" cy="196" r="4"/><circle cx="170" cy="186" r="4"/><circle cx="200" cy="206" r="4.5"/><circle cx="232" cy="190" r="4"/><circle cx="160" cy="214" r="3.5"/><circle cx="258" cy="208" r="3.5"/></g>
+  <!-- Rising, and beginning to branch -->
+  <path class="k" stroke-width="3.5" stroke-dasharray="2 11" d="M248,168 C290,110 350,92 410,104"/>
+  <circle class="k f" stroke-width="4" cx="300" cy="118" r="12"/>
+  <circle class="af" cx="300" cy="118" r="4"/>
+  <path class="a" stroke-width="4" d="M310,110 L318,100 M291,110 L285,101"/>
+  <circle class="k f" stroke-width="4" cx="372" cy="94" r="13"/>
+  <circle class="af" cx="372" cy="94" r="4.5"/>
+  <path class="a" stroke-width="4" d="M383,86 L394,72 L402,74 M394,72 L392,62 M362,85 L352,72 M372,107 L370,122"/>
+  <!-- A dopamine nerve cell -->
+  <g class="a" stroke-width="6">
+    <path d="M510,124 C500,104 488,90 470,82 M488,90 L476,64 M500,106 L472,108"/>
+    <path d="M530,110 C534,84 540,64 556,46 M540,66 L530,40 M548,54 L574,44"/>
+    <path d="M556,128 C580,120 598,104 612,84 M598,102 L626,104 M606,92 L600,66"/>
+    <path d="M520,160 C516,184 500,206 476,218 M500,206 L494,232"/>
+    <path d="M552,154 C582,188 600,214 618,250 M608,230 L634,238 M618,250 L604,272 M618,250 L640,264"/>
+  </g>
+  <circle class="k s" stroke-width="6" cx="532" cy="136" r="26"/>
+  <circle class="af" cx="532" cy="136" r="8"/>
+</svg>

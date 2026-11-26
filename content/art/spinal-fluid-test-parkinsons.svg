@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" data-thumb="380 10 300 280">
+  <style>.k{stroke:#17150f}.a{stroke:#2f4560}.f{fill:#fff}.s{fill:#e6ebf1}.af{fill:#2f4560}.kf{fill:#17150f}svg{fill:none;stroke-linecap:round;stroke-linejoin:round}</style>
+  <!-- A stretch of the lower spine -->
+  <g class="k f" stroke-width="5.5">
+    <path d="M146,34 Q179,41 212,34 Q224,54 212,74 Q179,67 146,74 Q134,54 146,34 Z"/>
+    <path d="M152,90 Q185,97 218,90 Q230,110 218,130 Q185,123 152,130 Q140,110 152,90 Z"/>
+    <path d="M154,146 Q187,153 220,146 Q232,166 220,186 Q187,179 154,186 Q142,166 154,146 Z"/>
+    <path d="M150,202 Q183,209 216,202 Q228,222 216,242 Q183,235 150,242 Q138,222 150,202 Z"/>
+  </g>
+  <g class="a" stroke-width="6"><path d="M156,82 H216 M160,138 H222 M158,194 H222"/></g>
+  <g class="k" stroke-width="5"><path d="M135,48 L100,62 L104,70 L136,62 M141,104 L104,120 L108,128 L142,118 M143,160 L106,176 L110,184 L144,174 M139,216 L102,230 L106,238 L140,230"/></g>
+  <!-- A single drop is drawn off -->
+  <path class="k" stroke-width="3.5" stroke-dasharray="2 11" d="M246,166 C290,150 316,128 352,112"/>
+  <path class="a af" stroke-width="3" d="M300,132 C292,146 285,155 285,164 A15,15 0 0 0 315,164 C315,155 308,146 300,132 Z"/>
+  <!-- The test tube, where a few seeds become many -->
+  <g transform="rotate(10 440 150)">
+    <path class="k" stroke-width="6" d="M396,30 H484"/>
+    <path class="k s" stroke-width="0" d="M406,128 C424,124 446,132 474,126 V236 A34,34 0 0 1 406,236 Z"/>
+    <path class="k" stroke-width="6" d="M406,30 V236 A34,34 0 0 0 474,236 V30"/>
+    <path class="a" stroke-width="4" d="M406,128 C424,124 446,132 474,126"/>
+    <g class="a" stroke-width="4">
+      <path d="M424,158 l8,-4 M430,150 l2,10"/>
+      <path d="M452,176 l10,-6 l6,6 M458,170 l-2,-8"/>
+      <path d="M420,204 l10,-8 l10,4 l8,-8 M430,196 l-2,-10 M440,200 l2,10"/>
+      <path d="M446,240 l12,-10 l12,6 l10,-10 M458,230 l-4,-12 M470,236 l4,12 M436,248 l10,-8"/>
+    </g>
+  </g>
+  <!-- What the test is looking for, up close -->
+  <circle class="k f" stroke-width="6" cx="610" cy="140" r="56"/>
+  <path class="k" stroke-width="3.5" stroke-dasharray="2 10" d="M486,150 L552,144"/>
+  <g class="a" stroke-width="5.5">
+    <path d="M580,152 L600,132 L620,146 L640,124 M600,132 L594,110 M620,146 L624,168 M640,124 L656,134 M594,110 L610,100 M574,130 L600,132"/>
+  </g>
+</svg>

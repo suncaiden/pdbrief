@@ -817,3 +817,57 @@ a.tag:hover { color: var(--accent); }
   .footer-grid { gap: 2.2rem; }
   .footer-col a { padding: .45rem 0; }
 }
+
+/* --- Issue illustrations ------------------------------------------------ */
+/* Line drawings from content/art/, inlined so they follow the theme: ink in
+   the text colour, highlights in the accent, paper in the surface colour.
+   They are decorative, so they are hidden from screen readers. */
+.art {
+  display: block; width: 100%; height: auto;
+  fill: none; stroke-linecap: round; stroke-linejoin: round;
+}
+.art .k  { stroke: var(--text); }
+.art .a  { stroke: var(--accent); }
+.art .f  { fill: var(--surface); }
+.art .s  { fill: var(--accent-soft); }
+.art .af { fill: var(--accent); }
+.art .kf { fill: var(--text); }
+
+/* On the issue itself: a plate under the headline */
+.issue-art {
+  margin: 1.8rem 0 0; background: var(--bg-alt);
+  padding: clamp(.9rem, 3vw, 1.6rem) clamp(.6rem, 3vw, 2rem);
+}
+
+/* On the homepage: beside the latest issue */
+.feature-art, .card-art { display: block; }
+.feature.has-art {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  column-gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+}
+.feature.has-art > * { grid-column: 1; }
+.feature.has-art > .feature-art { grid-column: 2; grid-row: 1 / span 5; align-self: center; }
+@media (max-width: 860px) {
+  .feature.has-art { display: block; }
+  .feature-art { max-width: 28rem; margin: 0 0 1.5rem; }
+}
+
+/* In lists of issues: a small square framed on the drawing's main subject */
+.card.has-art {
+  display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; column-gap: 1.75rem;
+}
+.card.has-art > * { grid-column: 1; }
+.card.has-art > .card-art {
+  grid-column: 2; grid-row: 1 / span 6; align-self: start;
+  margin-top: .2rem; padding: .55rem; background: var(--bg-alt);
+}
+@media (max-width: 640px) {
+  .card.has-art { grid-template-columns: minmax(0, 1fr) 5.25rem; column-gap: 1.1rem; }
+  .card.has-art > .card-art { padding: .35rem; }
+}
+
+@media print {
+  .feature-art, .card-art { display: none !important; }
+  .feature.has-art, .card.has-art { display: block; }
+  .issue-art { max-width: 11cm; padding: 0; }
+}

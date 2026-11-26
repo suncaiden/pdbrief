@@ -34,7 +34,7 @@ Since there are many more papers than I could ever hope to cover, I look to choo
 
 **Independence.** PD Brief isn't affiliated with any journal, university, drug company, patient organisation or funder, and nobody pays for coverage. I also build Resona, a research project that looks for signs of Parkinson's in people's voices. PD Brief doesn't cover it, and any issue about voice research will say that I work in the area.
 
-**AI.** Every word of every issue is mine. I don't use AI to write them. The website's code was written with AI assistance, and so were the [How we read a study](/how-we-read-a-study/) page and parts of this page. Definitions in the [glossary](/glossary/) are quoted from the National Institutes of Health, with the source credited under each one.
+**AI.** Every word of every issue is mine. I don't use AI to write them. The website's code and the drawing at the top of each issue were made with AI assistance, as were the [How we read a study](/how-we-read-a-study/) page and parts of this page. Definitions in the [glossary](/glossary/) are quoted from the National Institutes of Health, with the source credited under each one.
 
 **Honesty about uncertainty.** Most research findings are provisional. Every issue says how much weight a result can bear and has a section on what the study doesn't show.
 

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" data-thumb="70 10 320 280">
+  <style>.k{stroke:#17150f}.a{stroke:#2f4560}.f{fill:#fff}.s{fill:#e6ebf1}.af{fill:#2f4560}.kf{fill:#17150f}svg{fill:none;stroke-linecap:round;stroke-linejoin:round}</style>
+  <!-- Two paths from the same start: one holds level, one drifts down -->
+  <path class="k" stroke-width="4" stroke-dasharray="2 11" d="M262,150 C330,156 390,170 450,190 S580,226 640,234"/>
+  <circle class="k f" stroke-width="4" cx="640" cy="234" r="8"/>
+  <path class="a" stroke-width="6" d="M262,150 C330,146 390,154 450,149 S580,152 640,150"/>
+  <circle class="af" cx="640" cy="150" r="9"/>
+  <circle class="kf" cx="262" cy="150" r="8"/>
+  <!-- The pen, standing on end -->
+  <g transform="rotate(14 160 150)">
+    <path class="k f" stroke-width="6" d="M134,40 Q134,26 148,26 H172 Q186,26 186,40 V214 H134 Z"/>
+    <path class="k" stroke-width="5" d="M134,104 H186"/>
+    <path class="a s" stroke-width="4.5" d="M146,136 H174 V176 H146 Z"/>
+    <path class="a" stroke-width="3.5" d="M152,150 H168 M152,162 H164"/>
+    <path class="k f" stroke-width="5" d="M144,214 H176 V232 H144 Z"/>
+    <path class="k" stroke-width="3.5" d="M160,232 V262"/>
+    <path class="k" stroke-width="4" d="M134,56 H186"/>
+    <path class="k" stroke-width="3" d="M146,34 V48 M156,32 V50 M166,32 V50 M176,34 V48"/>
+  </g>
+  <!-- A drop at the needle -->
+  <path class="a af" stroke-width="3" d="M131,258 C126,266 122,271 122,276 A9,9 0 0 0 140,276 C140,271 136,266 131,258 Z"/>
+</svg>

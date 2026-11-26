@@ -722,6 +722,56 @@ def byline(cfg):
     return 'By <a href="/about/#editor">%s</a>' % esc(name)
 
 
+ART_DIR = os.path.join(CONTENT, "art")
+
+
+def issue_art(slug, crop=False):
+    """The illustration drawn for an issue: content/art/<slug>.svg, inlined so it
+    takes the page's colours, dark mode included. It is decorative and wordless,
+    so screen readers skip it: everything it shows, the issue says in words.
+    With crop=True it is framed on its main subject (the file's data-thumb box),
+    for the small version on issue lists."""
+    path = os.path.join(ART_DIR, slug + ".svg")
+    if not slug or not os.path.isfile(path):
+        return ""
+    with open(path, encoding="utf-8") as f:
+        svg = f.read()
+    # The file's own <style> only makes it look right when opened on its own;
+    # on the site the stylesheet colours it. Scripts and handlers never belong.
+    svg = re.sub(r"<\?xml.*?\?>|<!--.*?-->|<(style|script)\b.*?</\1>", "", svg, flags=re.S | re.I)
+    svg = re.sub(r"""\son\w+\s*=\s*("[^"]*"|'[^']*')""", "", svg)
+    m = re.search(r"<svg\b[^>]*>", svg)
+    if not m:
+        warn("content/art/%s.svg is not an SVG drawing, so it is not shown." % slug)
+        return ""
+    tag = m.group(0)
+    box = re.search(r'data-thumb="([-\d.\s]+)"', tag)
+    if crop and box:
+        tag = re.sub(r'viewBox="[^"]*"', 'viewBox="%s"' % box.group(1).strip(), tag)
+    tag = re.sub(r'\s(?:data-thumb|width|height|class|role|aria-hidden)="[^"]*"', "", tag)
+    tag = tag[:-1].rstrip(" /") + ' class="art" aria-hidden="true" focusable="false">'
+    svg = svg[m.start():].replace(m.group(0), tag, 1)
+    return re.sub(r">\s+<", "><", svg.strip())
+
+
+def check_art():
+    """A drawing is matched to its issue by web address, so renaming an issue's
+    address quietly drops its picture. Say so instead. Drafts count: their
+    drawings are made before they are published."""
+    if not os.path.isdir(ART_DIR):
+        return
+    known = set()
+    for name in os.listdir(ISSUES_DIR) if os.path.isdir(ISSUES_DIR) else []:
+        if name.endswith(".md") and not name.startswith("_"):
+            with open(os.path.join(ISSUES_DIR, name), encoding="utf-8") as f:
+                meta, _body = parse_frontmatter(f.read())
+            known.add(slugify(meta.get("slug") or re.sub(r"^\d{4}-\d{2}-\d{2}-", "", name[:-3])))
+    for name in sorted(os.listdir(ART_DIR)):
+        if name.endswith(".svg") and name[:-4] not in known:
+            warn("content/art/%s matches no issue's web address, so it is not shown. "
+                 "Rename it to the issue's address (the part after /issues/)." % name)
+
+
 def issue_card(it, featured=False):
     topics = "".join(
         '<a class="tag" href="/topics/%s/">%s</a>' % (slugify(t), esc(t))
@@ -735,7 +785,12 @@ def issue_card(it, featured=False):
         papers = ('<p class="card-source"><span class="card-source-label">Study:</span> %s%s</p>'
                   % (esc(p.get("journal", "")), extra))
     cls = "card card-featured" if featured else "card"
-    return """<article class="%s">
+    art = issue_art(it["slug"], crop=True)
+    if art:
+        cls += " has-art"
+        art = ('<a class="card-art" href="%s" tabindex="-1" aria-hidden="true">%s</a>'
+               % (it["url"], art))
+    return """<article class="%s">%s
   <div class="card-meta">
     <span class="issue-no">Issue %s</span>
     <span class="dot" aria-hidden="true">&middot;</span>
@@ -748,7 +803,7 @@ def issue_card(it, featured=False):
   %s
   <div class="card-foot"><div class="tags">%s</div>
     <a class="card-link" href="%s">Read the summary <span aria-hidden="true">&rarr;</span></a></div>
-</article>""" % (cls, it["number"], it["date"].isoformat(), short_date(it["date"]),
+</article>""" % (cls, art, it["number"], it["date"].isoformat(), short_date(it["date"]),
                  it["reading_time"], it["url"], esc(it["title"]), esc(it["summary"]),
                  papers, topics, it["url"])
 
@@ -1220,6 +1275,7 @@ def build_home(cfg, issues):
     # Deliberately not "This week's issue": the label must stay true after a
     # gap between issues, without waiting for a rebuild.
     latest_label = "The latest issue"
+    latest_art = issue_art(latest["slug"])
     topics_html = "".join('<a class="tag" href="/topics/%s/">%s</a>' % (slugify(t), esc(t))
                           for t in latest["topics"][:4])
 
@@ -1238,7 +1294,7 @@ def build_home(cfg, issues):
       <h2 class="section-title">%s</h2>
       <a class="section-link" href="/archive/">All issues <span aria-hidden="true">&rarr;</span></a>
     </div>
-    <article class="feature">
+    <article class="feature%s">%s
       <div class="card-meta">
         <span class="issue-no">Issue %s</span>
         <span class="dot" aria-hidden="true">&middot;</span>
@@ -1257,7 +1313,9 @@ def build_home(cfg, issues):
                  "%d issue%s published since %s." % (
                      len(issues), "" if len(issues) == 1 else "s",
                      issues[-1]["date"].strftime("%B %Y")),
-                 latest_label,
+                 latest_label, " has-art" if latest_art else "",
+                 ('<a class="feature-art" href="%s" tabindex="-1" aria-hidden="true">%s</a>'
+                  % (latest["url"], latest_art)) if latest_art else "",
                  latest["number"], latest["date"].isoformat(), pretty_date(latest["date"]),
                  latest["reading_time"], latest["url"], esc(latest["title"]),
                  esc(latest["summary"]), topics_html, latest["url"])
@@ -1455,6 +1513,7 @@ def build_issue(cfg, it, prev_issue, next_issue):
 
     topics_html = "".join('<a class="tag" href="/topics/%s/">%s</a>' % (slugify(t), esc(t))
                           for t in it["topics"])
+    art = issue_art(it["slug"])
 
     nav_prev = ('<a class="pager-item pager-prev" href="%s"><span class="pager-label">'
                 '&larr; Previous issue</span><span class="pager-title">%s</span></a>'
@@ -1511,6 +1570,7 @@ def build_issue(cfg, it, prev_issue, next_issue):
         <span>%s min read</span>
       </div>
       <div class="tags">%s</div>
+      %s
     </div>
   </header>
 
@@ -1531,7 +1591,9 @@ def build_issue(cfg, it, prev_issue, next_issue):
                  ('<span class="byline">%s</span><span class="dot" aria-hidden="true">'
                   '&middot;</span>' % byline(cfg)) if byline(cfg) else "",
                  it["date"].isoformat(), pretty_date(it["date"]), it["reading_time"],
-                 topics_html, toc, body_html, paper_block(it["papers"]),
+                 topics_html,
+                 ('<figure class="issue-art">%s</figure>' % art) if art else "",
+                 toc, body_html, paper_block(it["papers"]),
                  corrections_block(it),
                  signup_box(cfg, "issue", campaign=it["slug"]) + ask_invitation(cfg),
                  nav_prev, nav_next)
@@ -1936,6 +1998,7 @@ def generate(check_only=False, quiet=False):
     glossary_entries = load_glossary()
     issues = unify_topics(load_issues(cfg))
     pages = load_pages()
+    check_art()
 
     OUTPUT_FILES.clear()
     written = []

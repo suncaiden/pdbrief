@@ -219,6 +219,7 @@ are ignored by the build.
 | The logo | `assets/logo.png` (light) and `assets/logo-dark.png` (dark mode); the tab and phone icons are `assets/favicon-32.png`, `assets/favicon-96.png` and `assets/apple-touch-icon.png` |
 | Your name on the byline (`editor_name`) | `site.json` — leave it empty to publish without a byline |
 | Glossary terms | `content/glossary.md` — `## Term` then a paragraph |
+| An issue's drawing | `content/art/<web address>.svg`, named after the part of the issue's address after `/issues/`. It shows at the top of the issue, beside it on the homepage and as a small square in lists; an issue without one shows none. Draw in the classes `k` (ink), `a` (accent), `f` (paper), `s` (pale accent), `af` and `kf` (solid accent and ink) so it follows the theme, keep it wordless, and set `data-thumb="x y width height"` on the `<svg>` tag to frame the small square |
 | About page | `content/pages/about.md` |
 | How we read a study | `content/pages/how-we-read-a-study.md` |
 | A brand new standing page | Add any `.md` file to `content/pages/` |

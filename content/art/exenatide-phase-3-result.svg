@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" data-thumb="285 14 330 284">
+  <style>.k{stroke:#17150f}.a{stroke:#2f4560}.f{fill:#fff}.s{fill:#e6ebf1}.af{fill:#2f4560}.kf{fill:#17150f}svg{fill:none;stroke-linecap:round;stroke-linejoin:round}</style>
+  <!-- A weekly pen, set aside -->
+  <g transform="rotate(-18 175 225)">
+    <path class="k f" stroke-width="5" d="M70,212 H228 Q238,212 238,222 V230 Q238,240 228,240 H70 Q60,240 60,230 V222 Q60,212 70,212 Z"/>
+    <path class="k" stroke-width="4" d="M150,212 V240"/>
+    <path class="a s" stroke-width="4" d="M166,219 H200 V233 H166 Z"/>
+    <path class="k" stroke-width="5" d="M238,219 H256 V233 H238"/>
+    <path class="k" stroke-width="3" d="M256,226 H284"/>
+  </g>
+  <!-- The paper, with two lines that never part -->
+  <g transform="rotate(-4 380 160)">
+    <path class="k f" stroke-width="6" d="M300,38 H442 L474,70 V276 H300 Z"/>
+    <path class="k" stroke-width="5" d="M442,38 V70 H474"/>
+    <path class="k" stroke-width="6" d="M324,68 H410"/>
+    <path class="k" stroke-width="3.5" opacity=".55" d="M324,94 H450 M324,110 H438 M324,126 H446"/>
+    <path class="k" stroke-width="3.5" d="M326,150 V250 H452"/>
+    <path class="a" stroke-width="5" d="M336,228 C360,222 376,214 394,207 S428,192 446,186"/>
+    <path class="k" stroke-width="3.5" stroke-dasharray="2 9" d="M336,234 C362,220 378,218 396,204 S430,196 446,190"/>
+  </g>
+  <!-- The flag -->
+  <path class="k" stroke-width="5" d="M452,138 L494,30"/>
+  <circle class="kf" cx="452" cy="138" r="6"/>
+  <path class="a af" stroke-width="4" d="M494,30 C516,40 532,30 556,40 L540,74 C518,66 504,74 482,64 Z"/>
+  <!-- A few marks of attention -->
+  <path class="a" stroke-width="4" d="M580,52 L598,44 M584,74 L604,76 M574,94 L590,106"/>
+</svg>

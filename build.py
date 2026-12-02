@@ -634,7 +634,7 @@ LAYOUT = """<!doctype html>
 {{verification}}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..700;1,400&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap">
 <link rel="stylesheet" href="/assets/style.css?v={{cachebust}}">
 <script>
 /* Applied before paint so the page never flashes the wrong theme. */
@@ -678,26 +678,22 @@ if(t==='dark'){var m=document.getElementById('theme-color');if(m)m.setAttribute(
 </main>
 
 <footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div class="footer-about">
+  <div class="wrap colophon">
+    <div class="colophon-about">
       <p class="footer-name">{{site_title}}</p>
       <p class="footer-blurb">{{site_description}}</p>
+      <p class="disclaimer"><strong>This is not medical advice.</strong> {{site_title}} explains published
+      research. It can&rsquo;t tell you what is right for your own care, so talk to your neurologist or doctor
+      before changing anything about your treatment.</p>
     </div>
-    <div class="footer-col">
-      <p class="footer-head">Read</p>
+    <nav class="footer-links" aria-label="Everything on the site">
       {{footer_nav}}
-    </div>
-    <div class="footer-col">
-      <p class="footer-head">More</p>
       {{footer_links}}
-    </div>
-  </div>
-  <div class="wrap footer-bottom">
-    <p class="disclaimer"><strong>This is not medical advice.</strong> {{site_title}} explains published
-    research. It can&rsquo;t tell you what is right for your own care, so talk to your neurologist or doctor
-    before changing anything about your treatment.</p>
+    </nav>
     <p class="copyright">&copy; {{year}} {{site_title}}{{editor_credit}}. Not affiliated with any journal,
-    university, drug company or patient group. The findings belong to the researchers who published them.</p>
+    university, drug company or patient group. The findings belong to the researchers who published them.
+    Set in Literata, a typeface made for long reading, and Atkinson Hyperlegible Next, which the Braille
+    Institute designed for readers with low vision.</p>
   </div>
 </footer>
 
@@ -774,6 +770,16 @@ def check_art():
                  "Rename it to the issue's address (the part after /issues/)." % name)
 
 
+def topic_line(topics):
+    """'Filed under A, B and C.' Topics read as a sentence, the way a printed
+    page lists them, rather than as a row of small capitalised labels."""
+    links = ['<a class="tag" href="/topics/%s/">%s</a>' % (slugify(t), esc(t)) for t in topics]
+    if not links:
+        return ""
+    joined = links[0] if len(links) == 1 else ", ".join(links[:-1]) + " and " + links[-1]
+    return '<p class="topic-line">Filed under %s</p>' % joined
+
+
 def issue_card(it, featured=False):
     topics = "".join(
         '<a class="tag" href="/topics/%s/">%s</a>' % (slugify(t), esc(t))
@@ -803,11 +809,10 @@ def issue_card(it, featured=False):
   <h3 class="card-title"><a href="%s">%s</a></h3>
   <p class="card-summary">%s</p>
   %s
-  <div class="card-foot"><div class="tags">%s</div>
-    <a class="card-link" href="%s">Read the summary <span aria-hidden="true">&rarr;</span></a></div>
+  <div class="card-foot">%s</div>
 </article>""" % (cls, art, it["number"], it["date"].isoformat(), short_date(it["date"]),
                  it["reading_time"], it["url"], esc(it["title"]), esc(it["summary"]),
-                 papers, topics, it["url"])
+                 papers, topic_line(it["topics"][:3]))
 
 
 def paper_block(papers):
@@ -1210,7 +1215,7 @@ def subscribe_block(cfg):
     if signups_shown(cfg):
         tail = (" If you&rsquo;ve seen a study worth covering, or something here didn&rsquo;t "
                 "make sense, %s." % ask) if ask else ""
-        return ("""<section class="subscribe" aria-label="Keeping up with PD Brief"><div class="wrap wrap-narrow subscribe-inner">
+        return ("""<section class="subscribe" aria-label="Keeping up with PD Brief"><div class="wrap subscribe-inner">
       %s
       <p class="subscribe-more">Everything published so far is in the <a href="/archive/">archive</a>.%s</p>
     </div></section>""" % (signup_box(cfg, "home"), tail))
@@ -1223,7 +1228,7 @@ def subscribe_block(cfg):
                 '<a href="/archive/">archive</a>.')
     tail = (" If you&rsquo;ve seen a study worth covering, or something here didn&rsquo;t make "
             "sense, %s." % ask) if ask else ""
-    return ("""<section class="subscribe" aria-label="Keeping up with PD Brief"><div class="wrap wrap-narrow subscribe-inner">
+    return ("""<section class="subscribe" aria-label="Keeping up with PD Brief"><div class="wrap subscribe-inner">
       <p>%s%s</p>
     </div></section>""" % (lead, tail))
 
@@ -1253,12 +1258,13 @@ def build_home(cfg, issues):
              "Open the writing desk and click <strong>Start a new issue</strong>. It appears "
              "here as soon as you save it. Anything in progress is under Drafts."))
         body = """<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Free to read</p>
+  <div class="wrap"><div class="hero-inner">
     <h1 class="hero-title">%s</h1>
-    <p class="hero-tagline">%s</p>
-    <p class="hero-note">%s</p>
-  </div>
+    <div class="hero-side">
+      <p class="hero-tagline">%s</p>
+      <p class="hero-note">%s</p>
+    </div>
+  </div></div>
 </section>
 
 <section class="latest">
@@ -1278,23 +1284,23 @@ def build_home(cfg, issues):
     # gap between issues, without waiting for a rebuild.
     latest_label = "The latest issue"
     latest_art = issue_art(latest["slug"])
-    topics_html = "".join('<a class="tag" href="/topics/%s/">%s</a>' % (slugify(t), esc(t))
-                          for t in latest["topics"][:4])
+    topics_html = topic_line(latest["topics"][:4])
 
     hero = """<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Free to read, new every week</p>
+  <div class="wrap"><div class="hero-inner">
     <h1 class="hero-title">%s</h1>
-    <p class="hero-tagline">%s</p>
-    <p class="hero-note">%s</p>
-  </div>
+    <div class="hero-side">
+      <p class="hero-tagline">%s</p>
+      <p class="hero-note">%s</p>
+    </div>
+  </div></div>
 </section>
 
 <section class="latest">
   <div class="wrap">
     <div class="section-head">
       <h2 class="section-title">%s</h2>
-      <a class="section-link" href="/archive/">All issues <span aria-hidden="true">&rarr;</span></a>
+      <a class="section-link" href="/archive/">Every issue</a>
     </div>
     <article class="feature%s">%s
       <div class="card-meta">
@@ -1306,7 +1312,7 @@ def build_home(cfg, issues):
       </div>
       <h3 class="feature-title"><a href="%s">%s</a></h3>
       <p class="feature-summary">%s</p>
-      <div class="tags">%s</div>
+      %s
       <p class="feature-more"><a href="%s">Read this issue</a></p>
     </article>
   </div>
@@ -1327,7 +1333,7 @@ def build_home(cfg, issues):
         recent = ("""<section class="recent"><div class="wrap">
     <div class="section-head"><h2 class="section-title">Earlier issues</h2></div>
     <div class="card-grid">%s</div>
-    <div class="center"><a class="btn btn-quiet" href="/archive/">See the full archive</a></div>
+    <p class="more-link"><a href="/archive/">See the full archive</a></p>
     </div></section>""" % "".join(issue_card(it) for it in rest))
 
     return page_shell(cfg, hero + recent + subscribe_block(cfg), path="/",
@@ -1513,15 +1519,14 @@ def build_issue(cfg, it, prev_issue, next_issue):
         toc = ('<nav class="toc" aria-label="On this page"><p class="toc-head">On this page</p>'
                '<ul>%s</ul></nav>' % links)
 
-    topics_html = "".join('<a class="tag" href="/topics/%s/">%s</a>' % (slugify(t), esc(t))
-                          for t in it["topics"])
+    topics_html = topic_line(it["topics"])
     art = issue_art(it["slug"])
 
     nav_prev = ('<a class="pager-item pager-prev" href="%s"><span class="pager-label">'
-                '&larr; Previous issue</span><span class="pager-title">%s</span></a>'
+                'Previous issue</span><span class="pager-title">%s</span></a>'
                 % (prev_issue["url"], esc(prev_issue["title"]))) if prev_issue else "<span></span>"
     nav_next = ('<a class="pager-item pager-next" href="%s"><span class="pager-label">'
-                'Next issue &rarr;</span><span class="pager-title">%s</span></a>'
+                'Next issue</span><span class="pager-title">%s</span></a>'
                 % (next_issue["url"], esc(next_issue["title"]))) if next_issue else "<span></span>"
 
     schema = {
@@ -1571,7 +1576,7 @@ def build_issue(cfg, it, prev_issue, next_issue):
         <span class="dot" aria-hidden="true">&middot;</span>
         <span>%s min read</span>
       </div>
-      <div class="tags">%s</div>
+      %s
       %s
     </div>
   </header>

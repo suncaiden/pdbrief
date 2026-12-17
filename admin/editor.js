@@ -28,11 +28,24 @@
 
   /* ================================================================== utils */
 
+  // When the desk's window on this Mac has been closed, every request fails
+  // with a bare "Failed to fetch". Say what that means and what to do.
+  var OFFLINE = "The writing desk isn\u2019t answering. Double-click \u201cWrite PD Brief\u201d " +
+                "to start it again. Your writing is safe in this window.";
+
   function api(path, opts) {
     return fetch(path, opts).then(function (r) {
-      if (!r.ok && r.status !== 400) throw new Error("Request failed (" + r.status + ")");
-      return r.json();
+      return r.json().catch(function () { return null; }).then(function (data) {
+        if (r.ok || r.status === 400) return data || {};
+        throw new Error((data && data.error) || "The desk could not do that (error " + r.status + ").");
+      });
+    }, function () {
+      throw new Error(OFFLINE);
     });
+  }
+
+  function failed(err) {
+    toast(String((err && err.message) || err || OFFLINE), true);
   }
 
   var toastTimer;
@@ -68,12 +81,42 @@
     els.saveState.textContent = "Not saved yet";
     els.saveState.className = "save-state dirty";
     schedulePreview();
+    scheduleBackup();
   }
 
   function markClean(when) {
     state.dirty = false;
     els.saveState.textContent = when ? "Saved at " + when : "No changes yet";
     els.saveState.className = "save-state" + (when ? " saved" : "");
+    clearBackup();
+  }
+
+  /* A copy of unsaved writing kept in this browser, so a crash, a closed tab
+     or a restarted Mac costs nothing. It is cleared the moment the issue is
+     saved, and offered back the next time the desk opens. */
+  var BACKUP_KEY = "pdb-desk-backup", backupTimer;
+  function scheduleBackup() {
+    clearTimeout(backupTimer);
+    backupTimer = setTimeout(writeBackup, 800);
+  }
+  function writeBackup() {
+    if (!state.dirty) return;
+    try {
+      localStorage.setItem(BACKUP_KEY, JSON.stringify({
+        file: state.file, at: Date.now(), meta: collect(), body: getBody(),
+        replaces: state.replaces || null
+      }));
+    } catch (e) { /* storage full or private mode: the server copy still stands */ }
+  }
+  function clearBackup() {
+    clearTimeout(backupTimer);
+    try { localStorage.removeItem(BACKUP_KEY); } catch (e) {}
+  }
+  function readBackup() {
+    try {
+      var b = JSON.parse(localStorage.getItem(BACKUP_KEY) || "null");
+      return b && b.meta && typeof b.body === "string" ? b : null;
+    } catch (e) { return null; }
   }
 
   /* ==================================================== Markdown → editor DOM */
@@ -812,7 +855,7 @@
       $("gloss-add").open = false;
       applyTerm(res.term);
       toast("Added \u201c" + res.term + "\u201d to the glossary");
-    });
+    }).catch(failed);
   });
   $("gloss-cancel").addEventListener("click", closeGlossary);
   $("gloss-modal").addEventListener("click", function (e) { if (e.target === this) closeGlossary(); });
@@ -1064,15 +1107,43 @@
       body: JSON.stringify({ body: getBody(), meta: meta })
     }).then(function (res) {
       if (seq !== previewSeq) return;   // a newer preview is already on its way
-      $("prev-body").innerHTML = res.html ||
-        '<p style="color:var(--muted)">Your writing will appear here as you type.</p>';
-      $("prev-papers").innerHTML = res.papers_html || "";
-      $("prev-art").innerHTML = res.art_html || "";
+      if (!res || typeof res.html !== "string") throw new Error(res && res.error);
+      // Only touch what changed, so the preview does not flicker or jump.
+      setHtml("prev-body", res.html ||
+        '<p style="color:var(--muted)">Your writing will appear here as you type.</p>');
+      setHtml("prev-papers", res.papers_html || "");
+      setHtml("prev-art", res.art_html || "");
       $("body-count").textContent = res.words + " words, about " + res.minutes + " minutes to read";
       $("length-stat").textContent = res.words + " words, about " + res.minutes +
         " minutes to read. Most issues run between 600 and 1,400 words.";
       renderChecks(res);
-    }).catch(function () { /* the preview is best-effort */ });
+      previewDown(false);
+    }).catch(function (err) {
+      if (seq === previewSeq) previewDown(true, err);
+    });
+  }
+
+  function setHtml(id, html) {
+    var el = $(id);
+    if (el.getAttribute("data-html") === html) return;
+    el.innerHTML = html;
+    el.setAttribute("data-html", html);
+  }
+
+  // The preview is best-effort, but a desk that has stopped answering should
+  // say so once, in place, rather than quietly showing stale text.
+  function previewDown(down, err) {
+    var note = $("prev-down");
+    if (!note) {
+      if (!down) return;
+      note = document.createElement("p");
+      note.id = "prev-down";
+      note.className = "prev-down";
+      note.setAttribute("role", "status");
+      $("prev-body").parentNode.insertBefore(note, $("prev-body"));
+    }
+    note.hidden = !down;
+    if (down) note.textContent = String((err && err.message) || OFFLINE);
   }
 
   function renderChecks(res) {
@@ -1159,7 +1230,7 @@
         b.addEventListener("click", function () { openIssue(it.file); });
         els.list.appendChild(b);
       }
-    });
+    }).catch(failed);
   }
 
   function openIssue(file) {
@@ -1169,7 +1240,7 @@
       fill(data);
       rememberOpen(file);
       loadList(file);
-    });
+    }).catch(failed);
   }
 
   $("btn-new").addEventListener("click", function () {
@@ -1179,7 +1250,7 @@
       loadList(null);
       els.title.focus();
       toast("New draft started");
-    });
+    }).catch(failed);
   });
 
   /* ----------------------------------------------------------------- saving */
@@ -1258,8 +1329,9 @@
       if (quiet) {
         els.saveState.textContent = "Not saved: the desk is not answering";
         els.saveState.className = "save-state dirty";
+        writeBackup();
       } else {
-        toast(String(err.message || err), true);
+        failed(err);
         markDirty();
       }
     }).finally(function () {
@@ -1340,10 +1412,10 @@
             state.dirty = false;
             openIssue(back.file);
             toast("Restored");
-          });
+          }).catch(failed);
         } });
       });
-    });
+    }).catch(failed);
   });
 
   $("btn-rewrite").addEventListener("click", function () {
@@ -1359,7 +1431,7 @@
       markDirty();
       els.title.focus();
       toast("New draft started. The published version stays live until you publish this one.");
-    });
+    }).catch(failed);
   });
 
   window.addEventListener("beforeunload", function (e) {
@@ -1392,15 +1464,43 @@
     try { localStorage.setItem("pdb-theme", next); } catch (e) {}
   });
 
-  api("/api/glossary").then(function (res) { state.glossary = res.terms || []; });
+  api("/api/glossary").then(function (res) { state.glossary = res.terms || []; })
+    .catch(function () { /* the list below reports a desk that is down */ });
+
+  // Writing left unsaved last time (a crash, a closed tab), offered back once.
+  function offerBackup(backup) {
+    var when = new Date(backup.at).toLocaleString(undefined,
+      { weekday: "long", hour: "numeric", minute: "2-digit" });
+    var name = backup.meta.title ? "\u201c" + backup.meta.title + "\u201d" : "an untitled issue";
+    if (!confirm("You have writing in " + name + " from " + when + " that was never saved.\n\n" +
+                 "Bring it back? (Cancel throws it away.)")) { clearBackup(); return; }
+    var d = backup.meta;
+    fill({ file: backup.file, mtime: state.file === backup.file ? state.mtime : null,
+           title: d.title, date: d.date, slug: d.slug, summary: d.summary, draft: d.draft,
+           topics: d.topics, papers: d.papers, body: backup.body, replaces: backup.replaces });
+    markDirty();
+    toast("Unsaved writing restored. Press Save to keep it.");
+  }
 
   // Start where you left off: the issue you last had open, if it still exists.
+  var backup = readBackup();
   loadList().then(function () {
     var last = null;
     try { last = localStorage.getItem("pdb-desk-last"); } catch (e) {}
-    if (last && (state.listed || []).indexOf(last) !== -1) return openIssue(last);
-    return api("/api/new").then(function (res) {
-      fill({ date: res.date, draft: true, papers: [blankPaper()], topics: [], body: "" });
+    var start = backup && backup.file && (state.listed || []).indexOf(backup.file) !== -1
+      ? backup.file : last;
+    var opened = (start && (state.listed || []).indexOf(start) !== -1)
+      ? openIssue(start)
+      : api("/api/new").then(function (res) {
+          fill({ date: res.date, draft: true, papers: [blankPaper()], topics: [], body: "" });
+        });
+    return Promise.resolve(opened).then(function () {
+      // fill() clears the stored copy, so put it back until the writer decides.
+      if (!backup) return;
+      try { localStorage.setItem(BACKUP_KEY, JSON.stringify(backup)); } catch (e) {}
+      if (backup.file && state.file === backup.file && state.mtime &&
+          state.mtime * 1000 > backup.at) { clearBackup(); return; }  // saved since
+      offerBackup(backup);
     });
-  });
+  }).catch(failed);
 })();

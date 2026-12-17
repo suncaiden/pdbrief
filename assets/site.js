@@ -125,6 +125,13 @@
     if (btn) { e.preventDefault(); showPop(btn); return; }
     if (pop && !pop.hidden && !e.target.closest(".gloss-pop")) hidePop();
   });
+  // iPhones only send a tap on plain text to the page as a click when
+  // something nearer than the page itself listens for one. Without this, a
+  // tap beside an open definition or menu would not close it.
+  ["main", ".site-header", ".site-footer"].forEach(function (sel) {
+    var el = document.querySelector(sel);
+    if (el) el.addEventListener("click", function () {});
+  });
   if (popClose) popClose.addEventListener("click", function () { hidePop(true); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && pop && !pop.hidden) hidePop(true);
@@ -195,13 +202,21 @@
     rememberInAddress(q);
   }
 
+  // Written once typing pauses: Safari refuses more than about a hundred
+  // address changes in half a minute, and fast typing gets close.
+  var addressTimer;
   function rememberInAddress(q) {
     if (!window.history || !history.replaceState) return;
-    var params = new URLSearchParams(window.location.search);
-    if (q) params.set("q", q); else params.delete("q");
-    if (activeTopic !== "all") params.set("topic", activeTopic); else params.delete("topic");
-    var qs = params.toString();
-    history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : ""));
+    clearTimeout(addressTimer);
+    addressTimer = setTimeout(function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (q) params.set("q", q); else params.delete("q");
+        if (activeTopic !== "all") params.set("topic", activeTopic); else params.delete("topic");
+        var qs = params.toString();
+        history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : ""));
+      } catch (e) { /* the list is filtered either way */ }
+    }, 400);
   }
 
   if (search) search.addEventListener("input", applyArchiveFilters);
@@ -222,7 +237,10 @@
     var params = new URLSearchParams(window.location.search);
     var wantedQ = params.get("q"), wanted = params.get("topic");
     if (wantedQ && search) search.value = wantedQ;
-    var match = wanted && document.querySelector('.filter[data-topic="' + wanted + '"]');
+    // Compared as text, not built into a selector, so an odd address such as
+    // ?topic=a"b cannot stop the rest of this script.
+    var match = null;
+    filters.forEach(function (b) { if (wanted && b.getAttribute("data-topic") === wanted) match = b; });
     if (match) match.click();     // runs the filters itself
     else applyArchiveFilters();
   }
@@ -244,7 +262,12 @@
     });
   }
   markScrollableTables();
-  window.addEventListener("resize", markScrollableTables);
+  var tablesQueued = false;
+  window.addEventListener("resize", function () {
+    if (tablesQueued) return;     // at most once a frame while a window is dragged
+    tablesQueued = true;
+    window.requestAnimationFrame(function () { tablesQueued = false; markScrollableTables(); });
+  });
 
   /* --- Email sign-up ---------------------------------------------------- */
   // The form opens Buttondown in a new tab, so say here what happens next.

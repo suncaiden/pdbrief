@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+import threading
 import html as htmllib
 from datetime import datetime, date, timezone
 
@@ -27,10 +28,30 @@ OUT = os.path.join(ROOT, "_site")
 
 WARNINGS = []
 
+# The preview server renders on several threads at once: the rebuild that
+# follows every save, and the writing desk's live preview. Both use the
+# module-level state below (the glossary, the warnings), so they take turns.
+LOCK = threading.RLock()
+
 
 def warn(msg):
     if msg not in WARNINGS:
         WARNINGS.append(msg)
+
+
+def read_text(path):
+    """Read a content file. Everything here is saved as UTF-8, but a file
+    saved from another app in an older encoding must not stop the whole site
+    from building, so it is read as Windows text instead, with a note."""
+    with open(path, "rb") as f:
+        data = f.read()
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        warn("%s is not saved as UTF-8 text, so a few letters (such as accents or curly "
+             "quotes) may look wrong. Open it in the writing desk and save it again to fix "
+             "that." % os.path.relpath(path, ROOT))
+        return data.decode("cp1252", errors="replace")
 
 
 # --------------------------------------------------------------------------
@@ -313,6 +334,7 @@ PLAIN_GLOSS = False   # when True, glossary terms render as plain words (used fo
 def inline(text):
     """Render inline markdown. Escapes HTML first, so raw HTML is not allowed."""
     placeholders = []
+    text = text.replace("\x00", "")
 
     def stash(html_str):
         placeholders.append(html_str)
@@ -400,8 +422,11 @@ RESERVED_IDS = {"main", "site-nav", "theme-btn", "gloss-pop", "gloss-pop-term",
                 "ask-invite-head"}
 
 
-def markdown(src, _ids=None):
-    lines = src.replace("\r\n", "\n").split("\n")
+MAX_NESTING = 12
+
+
+def markdown(src, _ids=None, _depth=0):
+    lines = str(src).replace("\r\n", "\n").split("\n")
     out = []
     headings = []
     # One set per document, shared with nested blocks, so an issue covering two
@@ -437,7 +462,7 @@ def markdown(src, _ids=None):
                 warn("A '%s' box is never closed, so it runs to the end of the text. "
                      "Put ::: on its own line where the box should end." % label)
             i += 1  # consume closing :::
-            inner, _ = markdown("\n".join(body), ids)
+            inner, _ = _nested("\n".join(body), ids, _depth)
             out.append(
                 '<div class="callout callout-%s" role="note"><p class="callout-label">%s</p>%s</div>'
                 % (esc(slugify(name)), esc(label), inner))
@@ -481,7 +506,7 @@ def markdown(src, _ids=None):
             while i < n and lines[i].strip().startswith(">"):
                 body.append(re.sub(r"^\s*>\s?", "", lines[i]))
                 i += 1
-            inner, _ = markdown("\n".join(body), ids)
+            inner, _ = _nested("\n".join(body), ids, _depth)
             out.append("<blockquote>%s</blockquote>" % inner)
             continue
 
@@ -518,6 +543,15 @@ def markdown(src, _ids=None):
         out.append("<p>%s</p>" % inline(" ".join(buf)))
 
     return "\n".join(out), headings
+
+
+def _nested(src, ids, depth):
+    """Render a box or quotation's contents. Past a dozen levels deep, which
+    no real text reaches, the rest is shown as plain paragraphs instead."""
+    if depth >= MAX_NESTING:
+        return "".join("<p>%s</p>" % inline(" ".join(p.split()))
+                       for p in re.split(r"\n\s*\n", src) if p.strip()), []
+    return markdown(src, ids, depth + 1)
 
 
 def collect_list(lines, i, pattern):
@@ -732,8 +766,7 @@ def issue_art(slug, crop=False):
     path = os.path.join(ART_DIR, slug + ".svg")
     if not slug or not os.path.isfile(path):
         return ""
-    with open(path, encoding="utf-8") as f:
-        svg = f.read()
+    svg = read_text(path)
     # The file's own <style> only makes it look right when opened on its own;
     # on the site the stylesheet colours it. Scripts and handlers never belong.
     svg = re.sub(r"<\?xml.*?\?>|<!--.*?-->|<(style|script)\b.*?</\1>", "", svg, flags=re.S | re.I)
@@ -761,8 +794,7 @@ def check_art():
     known = set()
     for name in os.listdir(ISSUES_DIR) if os.path.isdir(ISSUES_DIR) else []:
         if name.endswith(".md") and not name.startswith("_"):
-            with open(os.path.join(ISSUES_DIR, name), encoding="utf-8") as f:
-                meta, _body = parse_frontmatter(f.read())
+            meta, _body = parse_frontmatter(read_text(os.path.join(ISSUES_DIR, name)))
             known.add(slugify(meta.get("slug") or re.sub(r"^\d{4}-\d{2}-\d{2}-", "", name[:-3])))
     for name in sorted(os.listdir(ART_DIR)):
         if name.endswith(".svg") and name[:-4] not in known:
@@ -857,24 +889,51 @@ def paper_block(papers):
 
 def load_config():
     path = os.path.join(ROOT, "site.json")
-    with open(path, encoding="utf-8") as f:
-        text = f.read()
+    text = read_text(path)
     try:
-        return json.loads(text)
+        cfg = json.loads(text)
     except ValueError as exc:
         line = getattr(exc, "lineno", "?")
         raise SystemExit(
             "\n  site.json has a mistake on line %s: %s\n"
             "  Usually a missing comma between two lines, or a missing quote mark.\n"
             % (line, getattr(exc, "msg", exc)))
+    if not isinstance(cfg, dict):
+        raise SystemExit("\n  site.json should start with { and end with }.\n")
+    return tidy_config(cfg)
+
+
+def tidy_config(cfg):
+    """Fill in anything missing or blank in site.json, so one deleted line
+    there costs a warning rather than the whole build."""
+    for key, fallback in (("title", "PD Brief"), ("tagline", ""), ("description", ""),
+                          ("editor_name", ""), ("domain", ""), ("language", "en")):
+        value = cfg.get(key)
+        if value is None or isinstance(value, (list, dict)):
+            if key in ("title", "description"):
+                warn("site.json has no \u201c%s\u201d, so a stand-in is used." % key)
+            value = fallback
+        cfg[key] = str(value).strip()
+    if not str(cfg.get("url") or "").startswith("http"):
+        cfg["url"] = "https://" + (cfg["domain"] or "pdbrief.org")
+        warn("site.json has no \u201curl\u201d starting with https://, so %s is used."
+             % cfg["url"])
+    cfg["url"] = str(cfg["url"]).rstrip("/")
+    for key in ("nav", "footer_links"):
+        links = cfg.get(key) if isinstance(cfg.get(key), list) else []
+        cfg[key] = [l for l in links
+                    if isinstance(l, dict) and l.get("href") and l.get("label")]
+        if len(cfg[key]) != len(links):
+            warn("A link in site.json\u2019s \u201c%s\u201d list is missing its label or its "
+                 "address, so it is left out." % key)
+    return cfg
 
 
 def load_glossary():
     path = os.path.join(CONTENT, "glossary.md")
     if not os.path.exists(path):
         return []
-    with open(path, encoding="utf-8") as f:
-        _, body = parse_frontmatter(f.read())
+    _, body = parse_frontmatter(read_text(path))
     entries = []
     for block in re.split(r"\n(?=##\s)", body):
         m = re.match(r"##\s+(.+)", block.strip())
@@ -891,9 +950,7 @@ def load_glossary():
         entry = {"term": term, "definition": definition, "slug": slugify(term),
                  "source": sources[0] if sources else "",
                  # the pop-up names the source: the first link's text, or the plain line
-                 "source_name": (re.match(r"\[([^\]]+)\]", sources[0]).group(1)
-                                 if sources and sources[0].startswith("[")
-                                 else plain_text(sources[0]) if sources else "")}
+                 "source_name": source_name(sources[0]) if sources else ""}
         if any(e["slug"] == entry["slug"] for e in entries):
             warn("The glossary defines '%s' twice. Only the first definition is used." % term)
             continue
@@ -906,6 +963,12 @@ def load_glossary():
     return entries
 
 
+def source_name(line):
+    """What the pop-up credits: a link's words, or the plain line."""
+    m = re.match(r"\[([^\]]+)\]", line)
+    return m.group(1) if m else plain_text(line)
+
+
 def load_issues(cfg):
     items = []
     if not os.path.isdir(ISSUES_DIR):
@@ -914,8 +977,7 @@ def load_issues(cfg):
         if not name.endswith(".md") or name.startswith("_"):
             continue
         path = os.path.join(ISSUES_DIR, name)
-        with open(path, encoding="utf-8") as f:
-            meta, body = parse_frontmatter(f.read())
+        meta, body = parse_frontmatter(read_text(path))
 
         if str(meta.get("draft", "")).lower() in ("true", "yes", "1"):
             continue
@@ -960,7 +1022,7 @@ def load_issues(cfg):
     for idx, it in enumerate(items, start=1):
         if not it["number"]:
             it["number"] = idx
-    items.sort(key=lambda x: (x["date"], x["number"]), reverse=True)
+    items.sort(key=lambda x: (x["date"], _number_key(x["number"])), reverse=True)
 
     numbers = {}
     for it in items:
@@ -977,6 +1039,16 @@ def load_issues(cfg):
                  % (it["slug"], it["file"], seen[it["slug"]]))
         seen[it["slug"]] = it["file"]
     return items
+
+
+def _number_key(n):
+    """Sort issue numbers whether they were written as 7 or as "7a"."""
+    if isinstance(n, bool):
+        return (1, str(n))
+    if isinstance(n, int):
+        return (0, n)
+    m = re.match(r"\d+", str(n))
+    return (0, int(m.group(0))) if m else (1, str(n))
 
 
 def unify_topics(issues):
@@ -1017,8 +1089,7 @@ def load_drafts(cfg):
     for name in sorted(os.listdir(ISSUES_DIR), reverse=True):
         if not name.endswith(".md") or name.startswith("_"):
             continue
-        with open(os.path.join(ISSUES_DIR, name), encoding="utf-8") as f:
-            meta, body = parse_frontmatter(f.read())
+        meta, body = parse_frontmatter(read_text(os.path.join(ISSUES_DIR, name)))
         if str(meta.get("draft", "")).lower() not in ("true", "yes", "1"):
             continue
         slug = slugify(meta.get("slug") or re.sub(r"^\d{4}-\d{2}-\d{2}-", "", name[:-3]))
@@ -1069,6 +1140,12 @@ def build_draft_index(cfg, drafts):
                       extra_head='<meta name="robots" content="noindex, nofollow">')
 
 
+# Addresses the generator writes itself, which a page in content/pages/ must
+# not take over.
+BUILT_IN_ADDRESSES = {"issues", "archive", "topics", "drafts", "sources", "glossary", "ask",
+                      "subscribe", "assets", "admin", "api"}
+
+
 def load_pages():
     pages = []
     if not os.path.isdir(PAGES_DIR):
@@ -1076,13 +1153,16 @@ def load_pages():
     for name in sorted(os.listdir(PAGES_DIR)):
         if not name.endswith(".md"):
             continue
-        with open(os.path.join(PAGES_DIR, name), encoding="utf-8") as f:
-            meta, body = parse_frontmatter(f.read())
-        slug = meta.get("slug") or name[:-3]
+        meta, body = parse_frontmatter(read_text(os.path.join(PAGES_DIR, name)))
+        slug = slugify(meta.get("slug") or name[:-3])
+        if slug in BUILT_IN_ADDRESSES:
+            warn("content/pages/%s would use the address /%s/, which the site already uses, "
+                 "so it is left out. Give it a different slug." % (name, slug))
+            continue
         pages.append({
-            "title": meta.get("title", slug.replace("-", " ").title()),
-            "slug": slugify(slug),
-            "description": meta.get("description", ""),
+            "title": str(meta.get("title") or slug.replace("-", " ").title()),
+            "slug": slug,
+            "description": str(meta.get("description") or ""),
             "body": body,
             "meta": meta,
         })
@@ -1990,6 +2070,11 @@ def prune_output():
 
 def generate(check_only=False, quiet=False):
     """Build the whole site. Returns the number of issues published."""
+    with LOCK:
+        return _generate(check_only, quiet)
+
+
+def _generate(check_only, quiet):
     global CACHEBUST, SOCIAL_VERSION
     # A fingerprint of the stylesheet and script: readers' browsers fetch them
     # again only when they have actually changed, not on every daily rebuild.
@@ -2110,6 +2195,41 @@ def generate(check_only=False, quiet=False):
     return len(issues)
 
 
+def preview_build(quiet=True):
+    """Rebuild for the preview, reporting a failure instead of stopping. A
+    mistake in site.json raises SystemExit, which would otherwise end the
+    watching thread silently and stop every rebuild after it.
+
+    Returns this build's warnings (copied before the writing desk's preview
+    can replace them), or None if the build failed."""
+    try:
+        with LOCK:
+            generate(quiet=quiet)
+            return list(WARNINGS)
+    except SystemExit as exc:
+        print("  Build failed:%s" % (str(exc).rstrip() or " site.json could not be read."))
+    except Exception as exc:
+        print("  Build failed: %s: %s" % (type(exc).__name__, exc))
+    print("  The preview keeps running. Fix the problem and save, and it rebuilds.")
+    return None
+
+
+def code_compiles(paths):
+    """True if every file parses as Python, so a restart cannot land on a
+    half-saved or broken generator and leave no preview running at all."""
+    for path in paths:
+        try:
+            with open(path, encoding="utf-8") as f:
+                compile(f.read(), path, "exec")
+        except FileNotFoundError:
+            return False        # mid-way through a branch switch; wait for it
+        except Exception as exc:
+            print("  %s has an error (%s), so the preview keeps running the old version."
+                  % (os.path.basename(path), exc))
+            return False
+    return True
+
+
 def watched_files():
     """Every source file whose modification should trigger a rebuild."""
     paths = [os.path.join(ROOT, "site.json"), os.path.join(ROOT, "build.py"),
@@ -2182,6 +2302,15 @@ def serve():
         daemon_threads = True
         allow_reuse_address = True
 
+        def handle_error(self, request, client_address):
+            # A browser closing a tab mid-download is routine, not a crash, so
+            # it gets no traceback. Anything else is reported in one line.
+            exc = sys.exc_info()[1]
+            if isinstance(exc, (BrokenPipeError, ConnectionResetError, ConnectionAbortedError,
+                                TimeoutError)):
+                return
+            print("  A request failed: %s: %s" % (type(exc).__name__, exc))
+
     while port < 8020:
         try:
 
@@ -2251,32 +2380,40 @@ def serve():
                 stamps.append(None)
         return stamps
 
-    code_stamp = code_stamps()
+    code_stamp = [code_stamps()]
 
     def watcher():
         last = snapshot()
         while True:
             time.sleep(1)
-            # Editing the generator or the desk needs a fresh process, because
-            # the old code is already loaded into memory. Restart in place.
-            if code_stamps() != code_stamp:
-                print("  The site's code changed — restarting the preview…")
-                os.execv(sys.executable, [sys.executable] + sys.argv)
-            now = snapshot()
-            if now != last:
+            try:
+                # Editing the generator or the desk needs a fresh process,
+                # because the old code is already loaded. Restart in place, but
+                # only into code that parses, and without opening another tab.
+                if code_stamps() != code_stamp[0]:
+                    code_stamp[0] = code_stamps()
+                    time.sleep(0.3)         # let an editor finish writing the file
+                    if code_compiles(code_paths):
+                        print("  The site's code changed — restarting the preview…")
+                        sys.stdout.flush()
+                        os.execv(sys.executable, [sys.executable] +
+                                 [a for a in sys.argv if a != "--open"])
+                now = snapshot()
+                if now == last:
+                    continue
                 last = now
-                try:
-                    generate(quiet=True)
+                warnings = preview_build()
+                if warnings is not None:
                     stamp = datetime.now().strftime("%H:%M:%S")
-                    if WARNINGS:
+                    if warnings:
                         print("  [%s] rebuilt — %d warning%s:"
-                              % (stamp, len(WARNINGS), "" if len(WARNINGS) == 1 else "s"))
-                        for w in WARNINGS:
+                              % (stamp, len(warnings), "" if len(warnings) == 1 else "s"))
+                        for w in warnings:
                             print("           • %s" % w)
                     else:
                         print("  [%s] rebuilt — reload the page to see your changes." % stamp)
-                except Exception as exc:   # keep the server alive through a bad edit
-                    print("  Build failed: %s" % exc)
+            except Exception as exc:        # the watcher must never stop
+                print("  Watching for changes hit a problem (%s). Still watching." % exc)
 
     threading.Thread(target=watcher, daemon=True).start()
 
@@ -2315,14 +2452,15 @@ def main():
         print("\n  Check finished. Nothing was written.")
         return 1 if WARNINGS else 0
 
-    if "--serve" in args and running_preview():
-        return serve()      # only opens the copy that is already running
+    if "--serve" in args:
+        if not running_preview():
+            # A content mistake must not stop the preview from starting:
+            # the writing desk is where it gets fixed.
+            preview_build(quiet=False)
+        return serve()
 
     generate()
     print("\n  Output: _site/")
-
-    if "--serve" in args:
-        return serve()
     return 0
 
 

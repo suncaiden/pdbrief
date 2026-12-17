@@ -14,8 +14,9 @@ import os
 import re
 import shutil
 import subprocess
-import threading
+import sys
 import time
+import urllib.parse
 from datetime import date, datetime
 
 import build
@@ -43,6 +44,38 @@ TYPES = {".html": "text/html; charset=utf-8",
 # --------------------------------------------------------------------------
 # Turning form fields back into a Markdown file
 # --------------------------------------------------------------------------
+
+def write_text(path, text):
+    """Save a file so it is either the old version or the new one, never half
+    of each: written beside the original, then swapped into place. A full
+    disk or a crash in the middle of saving cannot cost an issue its text."""
+    folder = os.path.dirname(path)
+    tmp = os.path.join(folder, ".~%s.%d" % (os.path.basename(path), os.getpid()))
+    try:
+        with open(tmp, "w", encoding="utf-8") as f:
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+
+
+def _dict(value):
+    return value if isinstance(value, dict) else {}
+
+
+def _list(value):
+    if value is None or value == "":
+        return []
+    return value if isinstance(value, list) else [value]
+
+
+def _papers(value):
+    """The study list as the form sends it, ignoring anything malformed."""
+    return [p for p in _list(value) if isinstance(p, dict)]
+
 
 def _quote(value):
     """Emit a YAML scalar our own parser will read back correctly.
@@ -77,8 +110,7 @@ def preserved_lines(path):
     """
     if not path or not os.path.exists(path):
         return []
-    with open(path, encoding="utf-8") as f:
-        text = f.read().replace("\r\n", "\n")
+    text = build.read_text(path).replace("\r\n", "\n").lstrip("\ufeff")
     if not text.startswith("---"):
         return []
     end = text.find("\n---", 3)
@@ -102,8 +134,7 @@ def existing_comments(path):
     """Comment lines a writer put in the frontmatter, so saving never eats them."""
     if not path or not os.path.exists(path):
         return []
-    with open(path, encoding="utf-8") as f:
-        text = f.read().replace("\r\n", "\n")
+    text = build.read_text(path).replace("\r\n", "\n").lstrip("\ufeff")
     if not text.startswith("---"):
         return []
     end = text.find("\n---", 3)
@@ -120,11 +151,11 @@ def to_frontmatter(meta, comments=None, preserved=None):
         if meta.get(key) not in (None, ""):
             lines.append("%s: %s" % (key, _quote(meta[key])))
 
-    topics = [t for t in meta.get("topics", []) if str(t).strip()]
+    topics = [t for t in _list(meta.get("topics")) if str(t).strip()]
     if topics:
         lines.append("topics: [%s]" % ", ".join(_topic(t) for t in topics))
 
-    papers = [p for p in meta.get("papers", []) if str(p.get("title", "")).strip()]
+    papers = [p for p in _papers(meta.get("papers")) if str(p.get("title", "")).strip()]
     if papers:
         lines.append("papers:")
         for p in papers:
@@ -178,13 +209,11 @@ def list_issues():
     for name in sorted(os.listdir(build.ISSUES_DIR), reverse=True):
         if not name.endswith(".md"):
             continue
-        with open(os.path.join(build.ISSUES_DIR, name), encoding="utf-8") as f:
-            meta, body = build.parse_frontmatter(f.read())
-        if not isinstance(meta, dict):
-            meta = {}
+        meta, body = build.parse_frontmatter(
+            build.read_text(os.path.join(build.ISSUES_DIR, name)))
         out.append({
             "file": name,
-            "title": meta.get("title") or name,
+            "title": str(meta.get("title") or name),
             "date": str(meta.get("date", ""))[:10],
             "draft": str(meta.get("draft", "")).lower() in ("true", "yes", "1"),
             "template": name.startswith("_"),
@@ -198,10 +227,7 @@ def read_issue(filename):
     path = safe_issue_path(filename)
     if not path or not os.path.exists(path):
         return None
-    with open(path, encoding="utf-8") as f:
-        meta, body = build.parse_frontmatter(f.read())
-    if not isinstance(meta, dict):
-        meta = {}
+    meta, body = build.parse_frontmatter(build.read_text(path))
 
     papers = []
     for p in build.as_list(meta.get("papers")):
@@ -210,10 +236,10 @@ def read_issue(filename):
     return {
         "file": os.path.basename(path),
         "mtime": int(os.path.getmtime(path)),
-        "title": meta.get("title", ""),
+        "title": str(meta.get("title") or ""),
         "date": str(meta.get("date", ""))[:10],
-        "slug": meta.get("slug", ""),
-        "summary": meta.get("summary", ""),
+        "slug": str(meta.get("slug") or ""),
+        "summary": str(meta.get("summary") or ""),
         "topics": [str(t) for t in build.as_list(meta.get("topics"))],
         "papers": papers,
         "draft": str(meta.get("draft", "")).lower() in ("true", "yes", "1"),
@@ -256,7 +282,7 @@ def publish_status():
 
 
 def glossary_terms():
-    with RENDER_LOCK:
+    with build.LOCK:
         build.GLOSSARY.clear()
         entries = build.load_glossary()
     return [{"term": e["term"], "slug": e["slug"], "definition": e["definition"]}
@@ -275,25 +301,25 @@ def all_topics():
 # Live preview, rendered with the real site pipeline
 # --------------------------------------------------------------------------
 
-# The preview and the glossary list share the renderer's module-level state,
-# and requests now arrive on separate threads, so they take turns.
-RENDER_LOCK = threading.Lock()
+# The preview, the glossary list and the rebuild after each save all share
+# the renderer's module-level state from separate threads, so they take turns.
+RENDER_LOCK = build.LOCK
 
 
 def render_preview(payload):
-    with RENDER_LOCK:
-        return _render_preview(payload)
+    with build.LOCK:
+        return _render_preview(_dict(payload))
 
 
 def _render_preview(payload):
-    body = payload.get("body", "") or ""
+    body = str(payload.get("body") or "")
     del build.WARNINGS[:]
     build.GLOSSARY.clear()
     build.load_glossary()
     html, headings = build.markdown(body)
 
-    meta = payload.get("meta") or {}
-    papers = [p for p in (meta.get("papers") or [])
+    meta = _dict(payload.get("meta"))
+    papers = [p for p in _papers(meta.get("papers"))
               if str(p.get("title", "")).strip()]
 
     words = len(re.findall(r"[A-Za-z0-9'-]+", body))
@@ -310,7 +336,7 @@ def _render_preview(payload):
     elif len(summary) > 300:
         warnings.append("The summary is %d characters. Under 300 reads best on the homepage."
                         % len(summary))
-    if not [t for t in (meta.get("topics") or []) if str(t).strip()]:
+    if not [t for t in _list(meta.get("topics")) if str(t).strip()]:
         warnings.append("Add at least one topic, so the issue appears on a topic page.")
     if not papers:
         warnings.append("Fill in the study behind this issue, so readers can find the "
@@ -344,14 +370,19 @@ def _render_preview(payload):
 
 
 def save_issue(payload):
-    meta = payload.get("meta") or {}
-    body = payload.get("body", "") or ""
-    original = payload.get("original_file") or ""
+    payload = _dict(payload)
+    meta = _dict(payload.get("meta"))
+    body = str(payload.get("body") or "")
+    original = str(payload.get("original_file") or "")
 
     if not str(meta.get("title", "")).strip():
         return {"ok": False, "error": "An issue needs a title before it can be saved."}
     if not str(meta.get("date", "")).strip():
         return {"ok": False, "error": "An issue needs a date before it can be saved."}
+    try:
+        datetime.strptime(str(meta["date"]).strip()[:10], "%Y-%m-%d")
+    except ValueError:
+        return {"ok": False, "error": "The date needs to be a real day, like 2026-12-19."}
 
     if not str(meta.get("slug", "")).strip():
         meta["slug"] = build.slugify(meta["title"])
@@ -367,9 +398,12 @@ def save_issue(payload):
 
     # If the file changed since this window opened it -- a second desk window,
     # or an edit made by hand -- do not quietly write over the other version.
-    seen_at = payload.get("mtime")
+    try:
+        seen_at = int(payload.get("mtime") or 0)
+    except (TypeError, ValueError):
+        seen_at = 0
     if seen_at and old_path and os.path.exists(old_path) and not payload.get("force"):
-        if int(os.path.getmtime(old_path)) > int(seen_at):
+        if int(os.path.getmtime(old_path)) > seen_at:
             return {"ok": False, "stale": True,
                     "error": "This issue changed on disk after you opened it, perhaps in "
                              "another writing desk window."}
@@ -432,8 +466,7 @@ def save_issue(payload):
     # The version being replaced goes to the trash first, so it can be restored.
     trashed = move_to_trash(replacing) if replacing else None
 
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(text)
+    write_text(path, text)
 
     if renamed:
         try:
@@ -506,23 +539,22 @@ def restore_issue(trashed):
 
 def add_glossary_term(payload):
     """Append a new entry to content/glossary.md from the desk."""
-    term = re.sub(r"\s+", " ", str(payload.get("term", ""))).strip()
+    payload = _dict(payload)
+    term = re.sub(r"\s+", " ", str(payload.get("term") or "")).strip()
     # A leading # would turn the definition into a heading in glossary.md.
-    definition = re.sub(r"\s+", " ", str(payload.get("definition", ""))).strip().lstrip("#").strip()
+    definition = re.sub(r"\s+", " ", str(payload.get("definition") or "")).strip().lstrip("#").strip()
     if not term or not definition:
         return {"ok": False, "error": "Give the word and a definition."}
     if len(term) > 80 or term.startswith("#"):
         return {"ok": False, "error": "That word is too long or starts with a symbol."}
-    with RENDER_LOCK:
+    with build.LOCK:
         build.GLOSSARY.clear()
         existing = {e["slug"] for e in build.load_glossary()}
     if build.slugify(term) in existing:
         return {"ok": False, "error": "\u201c%s\u201d is already in the glossary." % term}
     path = os.path.join(build.CONTENT, "glossary.md")
-    with open(path, encoding="utf-8") as f:
-        current = f.read()
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(current.rstrip("\n") + "\n\n## %s\n\n%s\n" % (term, definition))
+    current = build.read_text(path) if os.path.exists(path) else ""
+    write_text(path, current.rstrip("\n") + "\n\n## %s\n\n%s\n" % (term, definition))
     return {"ok": True, "term": term, "terms": glossary_terms()}
 
 
@@ -576,7 +608,34 @@ def _refuse(handler):
     return True
 
 
+def _failed(handler, exc):
+    """An unexpected error becomes a message the desk can show, rather than a
+    dropped connection that leaves it silently waiting."""
+    print("  The writing desk hit a problem: %s: %s" % (type(exc).__name__, exc))
+    sys.stdout.flush()
+    try:
+        _send(handler, {"ok": False, "error": "Something went wrong on this Mac: %s. "
+                        "Your writing is still in the window, so try again." % exc}, 500)
+    except Exception:
+        pass
+    return True
+
+
 def handle_get(handler, path):
+    try:
+        return _handle_get(handler, path)
+    except Exception as exc:
+        return _failed(handler, exc)
+
+
+def handle_post(handler, path):
+    try:
+        return _handle_post(handler, path)
+    except Exception as exc:
+        return _failed(handler, exc)
+
+
+def _handle_get(handler, path):
     if (path in STATIC or path.startswith("/api/")) and not _local_request(handler):
         return _refuse(handler)
     if path in STATIC:
@@ -597,9 +656,10 @@ def handle_get(handler, path):
         return True
 
     if path.startswith("/api/issue/"):
-        data = read_issue(path[len("/api/issue/"):])
+        data = read_issue(urllib.parse.unquote(path[len("/api/issue/"):]))
         if data is None:
-            _send(handler, {"error": "Not found"}, 404)
+            _send(handler, {"error": "That issue isn\u2019t there any more. It may have been "
+                                     "renamed or deleted outside the desk."}, 404)
         else:
             _send(handler, data)
         return True
@@ -617,7 +677,7 @@ def handle_get(handler, path):
     return False
 
 
-def handle_post(handler, path):
+def _handle_post(handler, path):
     if not path.startswith("/api/"):
         return False
     if not _local_request(handler):
@@ -633,6 +693,7 @@ def handle_post(handler, path):
     except (ValueError, UnicodeDecodeError):
         _send(handler, {"ok": False, "error": "Could not read the request."}, 400)
         return True
+    payload = _dict(payload)
 
     if path == "/api/preview":
         _send(handler, render_preview(payload))
@@ -641,7 +702,7 @@ def handle_post(handler, path):
         _send(handler, save_issue(payload))
         return True
     if path == "/api/delete":
-        _send(handler, delete_issue(payload.get("file")))
+        _send(handler, delete_issue(payload.get("file") if isinstance(payload.get("file"), str) else ""))
         return True
     if path == "/api/restore":
         _send(handler, restore_issue(payload.get("trashed")))

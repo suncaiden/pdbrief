@@ -75,6 +75,13 @@ issue is only written when you press Save, so a half-finished edit to it can
 never go out with your next push. The desk reopens whichever issue you last had
 open, and **View this issue** in the header opens it as a full page.
 
+Unsaved writing is also copied into the browser as you type. If the browser or
+the Mac crashes, or the tab is closed before you save, the desk offers it back
+the next time it opens. If the "Write PD Brief" window is closed while you are
+writing, the desk says so instead of failing quietly, and your words stay in the
+page until you start it again and press Save. Files are saved in one step, so a
+crash part-way through a save cannot leave an issue half-written.
+
 **Seeing a draft as a real page.** The writing desk shows a live preview, but
 to read a draft as a full page, click **Drafts** in the desk header or visit
 <http://localhost:8000/drafts/>. These pages carry a warning banner and exist

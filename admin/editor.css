@@ -195,6 +195,9 @@ body {
   background: var(--accent-soft); color: var(--accent);
 }
 .prev-rule { border: 0; border-top: 1px solid var(--border); margin: 1.4rem 0 1.8rem; }
+.prev-down { background: var(--warn-soft); color: var(--warn-ink); border-radius: 6px;
+  padding: .6rem .8rem; font-size: .9rem; line-height: 1.45; margin: 0 0 1.2rem; }
+.prev-down[hidden] { display: none; }
 .prev-scroll .prose { font-size: 1.02rem; }
 .prev-scroll .prose > h2 { font-size: 1.25em; margin-top: 2em; }
 .prev-scroll .prose > h3 { font-size: 1.05em; }

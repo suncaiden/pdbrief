@@ -170,7 +170,7 @@ A study in which the participants are divided by chance into separate groups tha
 
 Source: [NCI Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/randomized-clinical-trial)
 
-## REM sleep behaviour disorder
+## REM sleep behavior disorder
 
 A disorder characterized by episodes of vigorous and often violent motor activity during REM sleep. The affected individual may inflict self injury or harm others, and is difficult to awaken from this condition. Episodes are usually followed by a vivid recollection of a dream that is consistent with the aggressive behavior. This condition primarily affects adult males.
 

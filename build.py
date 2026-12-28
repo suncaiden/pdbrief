@@ -950,6 +950,21 @@ def tidy_config(cfg):
     return cfg
 
 
+SPELLINGS = (("behavior", "behaviour"), ("randomized", "randomised"), ("tumor", "tumour"))
+
+
+def other_spellings(slug):
+    """A term's address in American and British spelling, so a word marked in an
+    issue keeps its pop-up whichever way the glossary spells it."""
+    found = [slug]
+    for us, uk in SPELLINGS:
+        if uk in slug:
+            found.append(slug.replace(uk, us))
+        elif us in slug:
+            found.append(slug.replace(us, uk))
+    return found
+
+
 def load_glossary():
     path = os.path.join(CONTENT, "glossary.md")
     if not os.path.exists(path):
@@ -977,9 +992,12 @@ def load_glossary():
             continue
         entries.append(entry)
         GLOSSARY[entry["slug"]] = entry
-        # allow a plural form to resolve to the same entry
-        if not term.endswith("s"):
-            GLOSSARY.setdefault(slugify(term + "s"), entry)
+        # allow a plural form, and the other side of the Atlantic's spelling, to
+        # resolve to the same entry
+        names = [term] if term.endswith("s") else [term, term + "s"]
+        for name in names:
+            for key in other_spellings(slugify(name)):
+                GLOSSARY.setdefault(key, entry)
     entries.sort(key=lambda e: e["term"].lower())
     return entries
 

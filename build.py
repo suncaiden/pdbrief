@@ -1944,7 +1944,7 @@ def build_static_page(cfg, page):
     body_html, _ = markdown(page["body"])
     content = """<div class="page-head"><div class="wrap wrap-narrow">
       <h1>%s</h1></div></div>
-      <div class="wrap wrap-narrow"><div class="prose">%s</div></div>""" % (
+      <div class="wrap wrap-narrow page-body"><div class="prose">%s</div></div>""" % (
         esc(page["title"]), body_html)
     return page_shell(cfg, content, title=page["title"],
                       description=page["description"] or plain_text(page["body"], 200),

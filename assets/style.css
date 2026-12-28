@@ -348,6 +348,7 @@ a.tag:hover { color: var(--accent); text-decoration-color: currentColor; }
 .page-head h1 { font-family: var(--font-serif); font-size: clamp(2.1rem, 5vw, 3.1rem); font-weight: 500;
   letter-spacing: -.01em; }
 .page-lede { font-size: 1.08em; color: var(--text-soft); max-width: 60ch; margin: 0; }
+.page-body { padding-top: 2.25rem; }
 
 /* --- Issue page --------------------------------------------------------- */
 .issue-header { padding: clamp(2.5rem, 6vw, 4rem) 0 1.8rem; }

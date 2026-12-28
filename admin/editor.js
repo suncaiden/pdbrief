@@ -222,7 +222,7 @@
   }
 
   /* Turn a Markdown document into editor blocks. Anything this does not
-     recognise is preserved verbatim in a raw block, so nothing is ever lost. */
+     recognize is preserved verbatim in a raw block, so nothing is ever lost. */
   function mdToBlocks(src) {
     var lines = String(src || "").replace(/\r\n/g, "\n").split("\n");
     var frag = document.createDocumentFragment();
@@ -556,7 +556,7 @@
     return el;
   }
 
-  /* ======================================================== toolbar behaviour */
+  /* ======================================================== toolbar behavior */
 
   document.addEventListener("selectionchange", function () {
     if (document.activeElement === els.compose) syncStyleSelect();
@@ -678,12 +678,25 @@
       state.savedRange = s.getRangeAt(0).cloneRange();
     }
   }
+  function inCompose(range) {
+    return !!range && els.compose.contains(range.commonAncestorContainer);
+  }
+  /* Focus alone would put the cursor at the first word and scroll up to it, so
+     the cursor goes back where it was and the page is held still. */
   function restoreRange() {
-    if (!state.savedRange) { els.compose.focus(); return; }
+    var scroller = document.querySelector(".edit-scroll"), top = scroller.scrollTop;
     var s = window.getSelection();
-    s.removeAllRanges();
-    s.addRange(state.savedRange);
-    els.compose.focus();
+    var range = inCompose(state.savedRange) ? state.savedRange : null;
+    els.compose.focus({ preventScroll: true });
+    if (range) { s.removeAllRanges(); s.addRange(range); }
+    scroller.scrollTop = top;
+  }
+  /* Back to writing after a box closes. If the box just changed the text, the
+     cursor is already in the right place. */
+  function returnToText() {
+    var s = window.getSelection();
+    if (s.rangeCount && inCompose(s.getRangeAt(0))) els.compose.focus({ preventScroll: true });
+    else restoreRange();
   }
 
   function currentLink() {
@@ -712,7 +725,7 @@
     $("link-input").focus();
   }
 
-  function closeLinkBar() { $("linkbar").hidden = true; els.compose.focus(); }
+  function closeLinkBar() { $("linkbar").hidden = true; returnToText(); }
 
   $("link-apply").addEventListener("click", function () {
     var url = $("link-input").value.trim();
@@ -760,7 +773,7 @@
   function closeGlossary() {
     $("gloss-modal").hidden = true;
     editingTerm = null;
-    els.compose.focus();
+    returnToText();
   }
 
   function renderGlossResults(query) {
@@ -817,6 +830,25 @@
     });
   }
 
+  /* A selection often picks up the space beside the word. Leave it outside. */
+  function trimSelection(sel) {
+    if (!sel.rangeCount || sel.isCollapsed) return;
+    var r = sel.getRangeAt(0).cloneRange(), n = r.startContainer, m = r.endContainer;
+    if (n.nodeType === 3) {
+      while (r.startOffset < n.length && !r.collapsed && /\s/.test(n.data[r.startOffset])) {
+        r.setStart(n, r.startOffset + 1);
+      }
+    }
+    if (m.nodeType === 3) {
+      while (r.endOffset > 0 && !r.collapsed && /\s/.test(m.data[r.endOffset - 1])) {
+        r.setEnd(m, r.endOffset - 1);
+      }
+    }
+    if (r.collapsed) return;
+    sel.removeAllRanges();
+    sel.addRange(r);
+  }
+
   function applyTerm(term) {
     if (editingTerm) {
       editingTerm.setAttribute("data-term", term);
@@ -826,10 +858,25 @@
     }
     restoreRange();
     var sel = window.getSelection();
+    trimSelection(sel);
     var shown = String(sel).trim();
     if (!shown) { shown = term; }
     var span = '<span class="term" data-term="' + esc(term) + '">' + esc(shown) + "</span>";
+    var before = els.compose.querySelectorAll(".term").length;
     document.execCommand("insertHTML", false, span);
+    if (els.compose.querySelectorAll(".term").length === before && sel.rangeCount) {
+      // Chrome drops the mark, keeping only the words, at the start of a paragraph.
+      document.execCommand("undo");
+      var range = sel.getRangeAt(0), holder = document.createElement("div");
+      holder.innerHTML = span;
+      var mark = holder.firstChild;
+      range.deleteContents();
+      range.insertNode(mark);
+      range.setStartAfter(mark);
+      range.collapse(true);
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
     closeGlossary();
     markDirty();
   }
@@ -865,7 +912,7 @@
     else if (!$("linkbar").hidden) closeLinkBar();
   });
 
-  /* ========================================================= typing behaviour */
+  /* ========================================================= typing behavior */
 
   try { document.execCommand("defaultParagraphSeparator", false, "p"); } catch (e) {}
 
@@ -1392,7 +1439,7 @@
 
   $("btn-delete").addEventListener("click", function () {
     if (!state.file) { toast("This issue has not been saved yet.", true); return; }
-    if (!confirm("Delete this issue?\n\nYou can undo this for a few seconds afterwards.")) return;
+    if (!confirm("Delete this issue?\n\nYou can undo this for a few seconds afterward.")) return;
     api("/api/delete", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ file: state.file })

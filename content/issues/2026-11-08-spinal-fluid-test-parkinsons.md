@@ -15,7 +15,7 @@ papers:
 draft: true
 ---
 
-Right now, there is no available blood test or scan that can reliably diagnose Parkinson's. The current method involves an examination by a neurologist, followed by a medication trial and . In a substantial proportion of cases, often cited to be above 10%, that judgement can turn out to be wrong.
+Right now, there is no available blood test or scan that can reliably diagnose Parkinson's. The current method involves an examination by a neurologist, followed by a medication trial and diagnosis. In a substantial proportion of cases, often cited to be above 10%, [that judgement](https://pmc.ncbi.nlm.nih.gov/articles/PMC11970931/) can turn out to be wrong.
 
 In this study, researchers ran a test on {{Cerebrospinal fluid|cerebrospinal fluid}} from more than a thousand people and asked a simple question: can we detect the disease itself rather than the symptoms it causes?
 
@@ -27,20 +27,20 @@ The test correctly identified 87.7% of people already diagnosed with Parkinson's
 
 In most people with Parkinson's, nerve cells fill with clumps of a protein called {{alpha-synuclein}}. Until recently, these clumps could only be detected through examining the brain after death.
 
-A newer technique called the {{seed amplification assay}} might be a way around that. First, a sample of a patient's spinal fluid is taken. Then, a supply of normal alpha-synuclein protein is added in. If there is any misfolded alpha-synuclein within the sample, it will act as a seed and misfold the added protein sample continuously until it can be detected within the sample.
+A newer technique called the {{seed amplification assay}} might be a way around that. First, a sample of a patient's spinal fluid is taken. Then, a supply of normal alpha-synuclein protein is added in. If there is any misfolded alpha-synuclein within the sample, it will act as a seed and misfold the added protein sample over and over again until it can be detected within the sample.
 
 The goal of this study was to see if this method is reliable enough to be used on a broader scale.
 
 ## What they did
 
-The team used samples from the Parkinson's Progression Markers Initiative, a long-running international study that has been collecting fluid, scans, and clinical data from the same participants for years. So these were not anonymous vials. The researchers already knew each person's diagnosis, symptoms and scan results going in.
+The team used samples taken from the Parkinson's Progression Markers Initiative, an international study that has been collecting fluid, scans, and clinical data from the same participants for years. 
 
-They tested the assay method on 1,123 participants, of whom 1,104 gave a clear result, across several groups:
+They tested the assay method on 1,123 participants. 1,104 gave a clear result out of this sample, across several groups:
 
-- people with a clinical diagnosis of Parkinson's
-- healthy volunteers of similar age
-- people carrying Parkinson's-linked gene variants such as {{LRRK2}} and {{GBA1}}, some with symptoms and some without
-- people in the {{prodromal}} stage: no diagnosis, but warning signs such as {{REM sleep behaviour disorder}} or a lost sense of smell
+- people clinically diagnosed with Parkinson's
+- healthy volunteers
+- people who carried gene varients that are linked to Parkinson's, such as {{LRRK2}} and {{GBA1|GBA1.}}
+- people in the {{prodromal}} stage: yet to be diagnosed but carrying warning signs such as {{REM sleep behaviour disorder}} or a lost sense of smell
 
 Each sample was scored positive or negative, and the results were compared against what was already known about each person.
 
@@ -98,5 +98,5 @@ Then there's the follow-up. The prodromal participants who tested positive are b
 Finally, watch how trials change. Expect new studies that require a positive assay to enrol, and expect some earlier failed trials to be reconsidered in light of who was actually in them.
 
 :::plain
-A laboratory test can now detect the protein damage behind Parkinson's in a sample of spinal fluid, including in people who have not yet been diagnosed. It does not treat anything, and it is not part of routine care. But finding the disease early is the thing every future treatment will depend on, and this is the first real step towards it.
+A laboratory test can now detect the protein damage behind Parkinson's in a sample of spinal fluid, including in people who have not yet been diagnosed. Even though it does not treat anything, it is an important advancement, since finding the disease early is the thing many future treatments will depend on.
 :::

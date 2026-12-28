@@ -1,4 +1,4 @@
-/* PD Brief — interface behaviour.
+/* PD Brief — interface behavior.
    Everything here is an enhancement: the site is fully readable without it. */
 (function () {
   "use strict";
@@ -35,7 +35,7 @@
       store("pdb-theme", next);
       var bar = document.getElementById("theme-color");
       if (bar) bar.setAttribute("content", next === "dark" ? "#17150f" : "#fcfaf5");
-      themeBtn.setAttribute("title", next === "dark" ? "Switch to light colours" : "Switch to dark colours");
+      themeBtn.setAttribute("title", next === "dark" ? "Switch to light colors" : "Switch to dark colors");
     });
   }
 

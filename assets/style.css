@@ -810,7 +810,7 @@ a.tag:hover { color: var(--accent); text-decoration-color: currentColor; }
 
 /* --- Issue illustrations ------------------------------------------------ */
 /* Line drawings from content/art/, inlined so they follow the theme: ink in
-   the text colour, highlights in the accent, paper in the surface colour.
+   the text color, highlights in the accent, paper in the surface color.
    They are decorative, so they are hidden from screen readers. */
 .art {
   display: block; width: 100%; height: auto;

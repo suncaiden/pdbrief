@@ -32,7 +32,7 @@ Since there are many more papers than I could ever hope to cover, I look to choo
 
 ## Editorial policy {#policy}
 
-**Independence.** PD Brief isn't affiliated with any journal, university, drug company, patient organisation or funder, and nobody pays for coverage. I also build Resona, a research project that looks for signs of Parkinson's in people's voices. PD Brief doesn't cover it, and any issue about voice research will say that I work in the area.
+**Independence.** PD Brief isn't affiliated with any journal, university, drug company, patient organization or funder, and nobody pays for coverage. I also build Resona, a research project that looks for signs of Parkinson's in people's voices. PD Brief doesn't cover it, and any issue about voice research will say that I work in the area.
 
 **AI.** Every word of each issue is mine, and I don't use AI to write them. I used AI to assist with the website code and the drawings within the issues, in addition to the [How we read a study](/how-we-read-a-study/) page and parts of this page. Definitions in the [glossary](/glossary/) are quoted from the National Institutes of Health, with the sources credited.
 

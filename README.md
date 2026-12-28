@@ -64,7 +64,7 @@ It gives you:
 
 Under the hood it still reads and writes ordinary Markdown files, so nothing is
 locked in. Opening an issue and saving it again leaves the file semantically
-identical, and anything the editor does not recognise is preserved untouched.
+identical, and anything the editor does not recognize is preserved untouched.
 
 When something is saved but not yet on pdbrief.org, the desk header shows a
 small amber chip such as "2 commits to push". Clicking it opens GitHub Desktop.
@@ -230,8 +230,8 @@ are ignored by the build.
 | About page | `content/pages/about.md` |
 | How we read a study | `content/pages/how-we-read-a-study.md` |
 | A brand new standing page | Add any `.md` file to `content/pages/` |
-| Colours, fonts, spacing | `assets/style.css` — the palette is at the very top |
-| Interface behaviour | `assets/site.js` |
+| Colors, fonts, spacing | `assets/style.css` — the palette is at the very top |
+| Interface behavior | `assets/site.js` |
 | The writing desk | `admin.py` and `admin/` — local only, never published |
 
 Adding a Markdown file to `content/pages/` publishes it at `/its-slug/`
@@ -390,7 +390,7 @@ a few minutes to a few hours.
 
 **3. Tick "Enforce HTTPS"**
 
-The checkbox stays greyed out until GitHub has issued the certificate — usually
+The checkbox stays grayed out until GitHub has issued the certificate — usually
 under an hour after DNS resolves. Come back and tick it. Do not skip this.
 
 **4. Check `site.json`**
@@ -442,8 +442,8 @@ so this is treated as a feature and not an afterthought:
 - a light/dark toggle, remembered between visits (light is the default)
 - browser zoom works everywhere, since nothing is sized in fixed pixels
 - large touch targets and visible focus outlines throughout
-- semantic HTML, a skip link, and labelled controls for screen readers
-- honours `prefers-reduced-motion`
+- semantic HTML, a skip link, and labeled controls for screen readers
+- honors `prefers-reduced-motion`
 - a print stylesheet, so an issue can be printed and brought to an appointment
 
 ---

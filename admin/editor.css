@@ -2,7 +2,7 @@
 [hidden] { display: none !important; }
 
 /* PD Brief writing desk — local editor chrome.
-   Reuses the site's colour tokens from /assets/style.css so the live preview
+   Reuses the site's color tokens from /assets/style.css so the live preview
    is a true reflection of the published page. */
 
 body {
@@ -418,7 +418,7 @@ body {
 }
 .ctbtn:hover { border-color: var(--accent); color: var(--accent); }
 
-/* Anything the editor does not recognise is kept exactly as written. */
+/* Anything the editor does not recognize is kept exactly as written. */
 .compose .rawblock {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85rem;
   white-space: pre-wrap; background: var(--surface-alt); border: 1px dashed var(--border-strong);

@@ -18,7 +18,7 @@ As a rough guide, a treatment trial with fewer than 50 people should be consider
 
 If everyone in a study receives the treatment and their symptoms improve, it is difficult to tell what caused the improvement. It could be the treatment, but Parkinson's symptoms also vary from day to day, and simply expecting to get better can have an effect. This is known as the {{placebo}} effect. It is especially strong in Parkinson's, since expecting a benefit can cause the brain to release dopamine.
 
-To account for this, a {{randomised controlled trial|randomized controlled trial}} uses chance to decide who receives the treatment and who receives something to compare it with, such as a placebo. Since the groups are similar in other ways, a difference between them at the end is more likely to come from the treatment itself.
+To account for this, a {{randomized controlled trial}} uses chance to decide who receives the treatment and who receives something to compare it with, such as a placebo. Since the groups are similar in other ways, a difference between them at the end is more likely to come from the treatment itself.
 
 ## 3. Did anyone know who was getting what?
 

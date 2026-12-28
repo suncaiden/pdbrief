@@ -700,7 +700,7 @@ if(t==='dark'){var m=document.getElementById('theme-color');if(m)m.setAttribute(
       <div class="nav-tools">
         <button type="button" class="tool-btn theme-btn" id="theme-btn" title="Switch between light and dark">
           <span class="theme-icon" aria-hidden="true"></span>
-          <span class="sr-only">Switch colour theme</span>
+          <span class="sr-only">Switch color theme</span>
         </button>
       </div>
     </nav>
@@ -759,7 +759,7 @@ ART_DIR = os.path.join(CONTENT, "art")
 
 def issue_art(slug, crop=False):
     """The illustration drawn for an issue: content/art/<slug>.svg, inlined so it
-    takes the page's colours, dark mode included. It is decorative and wordless,
+    takes the page's colors, dark mode included. It is decorative and wordless,
     so screen readers skip it: everything it shows, the issue says in words.
     With crop=True it is framed on its main subject (the file's data-thumb box),
     for the small version on issue lists."""
@@ -768,7 +768,7 @@ def issue_art(slug, crop=False):
         return ""
     svg = read_text(path)
     # The file's own <style> only makes it look right when opened on its own;
-    # on the site the stylesheet colours it. Scripts and handlers never belong.
+    # on the site the stylesheet colors it. Scripts and handlers never belong.
     svg = re.sub(r"<\?xml.*?\?>|<!--.*?-->|<(style|script)\b.*?</\1>", "", svg, flags=re.S | re.I)
     svg = re.sub(r"""\son\w+\s*=\s*("[^"]*"|'[^']*')""", "", svg)
     m = re.search(r"<svg\b[^>]*>", svg)
@@ -804,7 +804,7 @@ def check_art():
 
 def topic_line(topics):
     """'Filed under A, B and C.' Topics read as a sentence, the way a printed
-    page lists them, rather than as a row of small capitalised labels."""
+    page lists them, rather than as a row of small capitalized labels."""
     links = ['<a class="tag" href="/topics/%s/">%s</a>' % (slugify(t), esc(t)) for t in topics]
     if not links:
         return ""
@@ -1902,7 +1902,7 @@ def build_sources_page(cfg, issues):
 
     return page_shell(cfg, content, title="Sources",
                       description="Every study covered by %s, with authors, journal and DOI, "
-                                  "grouped by the issue that summarised it." % cfg["title"],
+                                  "grouped by the issue that summarized it." % cfg["title"],
                       path="/sources/")
 
 

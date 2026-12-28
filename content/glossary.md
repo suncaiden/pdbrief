@@ -164,7 +164,7 @@ A term in statistics. It helps show whether a difference found between groups th
 
 Source: [NCI Dictionary of Cancer Terms](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/p-value)
 
-## Randomised controlled trial
+## Randomized controlled trial
 
 A study in which the participants are divided by chance into separate groups that compare different treatments or other interventions. Using chance to divide people into groups means that the groups will be similar and that the effects of the treatments they receive can be compared more fairly. At the time of the trial, it is not known which treatment is best.
 

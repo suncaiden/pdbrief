@@ -847,6 +847,27 @@ def issue_card(it, featured=False):
                  papers, topic_line(it["topics"][:3]))
 
 
+def clean_doi(value):
+    """A DOI as the bare code (10.1038/...), however it was pasted in: as a
+    doi.org address, with a "doi:" label, or with stray spaces."""
+    d = str(value or "").strip()
+    d = re.sub(r"^(?:https?://)?(?:dx\.)?doi\.org/", "", d, flags=re.I)
+    d = re.sub(r"^doi:\s*", "", d, flags=re.I)
+    return d.strip()
+
+
+def tidy_papers(value):
+    """The study list from an issue's front matter, each study as a mapping
+    with a clean DOI, so links never come out as doi.org/https://doi.org/..."""
+    papers = []
+    for p in as_list(value):
+        p = dict(p) if isinstance(p, dict) else {"title": str(p)}
+        if p.get("doi"):
+            p["doi"] = clean_doi(p["doi"])
+        papers.append(p)
+    return papers
+
+
 def paper_block(papers):
     """The 'what was studied' source box shown on each issue page."""
     if not papers:
@@ -990,9 +1011,7 @@ def load_issues(cfg):
         slug = meta.get("slug") or re.sub(r"^\d{4}-\d{2}-\d{2}-", "", name[:-3])
         slug = slugify(slug)
 
-        papers = []
-        for p in as_list(meta.get("papers")):
-            papers.append(p if isinstance(p, dict) else {"title": str(p)})
+        papers = tidy_papers(meta.get("papers"))
 
         summary = meta.get("summary") or plain_text(body, 200)
         if not meta.get("summary"):
@@ -1093,8 +1112,7 @@ def load_drafts(cfg):
         if str(meta.get("draft", "")).lower() not in ("true", "yes", "1"):
             continue
         slug = slugify(meta.get("slug") or re.sub(r"^\d{4}-\d{2}-\d{2}-", "", name[:-3]))
-        papers = [p if isinstance(p, dict) else {"title": str(p)}
-                  for p in as_list(meta.get("papers"))]
+        papers = tidy_papers(meta.get("papers"))
         drafts.append({
             "file": name,
             "title": str(meta.get("title") or name),

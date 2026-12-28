@@ -319,7 +319,7 @@ def _render_preview(payload):
     html, headings = build.markdown(body)
 
     meta = _dict(payload.get("meta"))
-    papers = [p for p in _papers(meta.get("papers"))
+    papers = [p for p in build.tidy_papers(_papers(meta.get("papers")))
               if str(p.get("title", "")).strip()]
 
     words = len(re.findall(r"[A-Za-z0-9'-]+", body))

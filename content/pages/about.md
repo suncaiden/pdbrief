@@ -40,8 +40,6 @@ Since there are many more papers than I could ever hope to cover, I look to choo
 
 **No medical advice.** PD Brief explains research. It doesn't recommend treatments, and nothing here should be used to make decisions about anyone's care. Those conversations belong with your neurologist.
 
-**Corrections.** Mistakes will happen. When I find one, I fix it and add a note at the bottom of the issue saying what changed.
-
 **Credit.** Every issue links to the original paper, with its authors, journal and DOI. The findings belong to the researchers who did the work.
 
 ## Get in touch

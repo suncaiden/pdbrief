@@ -15,7 +15,7 @@ papers:
 draft: true
 ---
 
-As of now, there is no available blood test or scan that can reliably diagnose Parkinson's. A neurologist takes your medical history, examines you, gives you a medication trial, makes a judgement. In a substantial proportion of cases, often cited to be above 10%, that judgement can turn out to be wrong.
+Right now, there is no available blood test or scan that can reliably diagnose Parkinson's. The current method involves an examination by a neurologist, followed by a medication trial and . In a substantial proportion of cases, often cited to be above 10%, that judgement can turn out to be wrong.
 
 In this study, researchers ran a test on {{Cerebrospinal fluid|cerebrospinal fluid}} from more than a thousand people and asked a simple question: can we detect the disease itself rather than the symptoms it causes?
 
@@ -27,9 +27,9 @@ The test correctly identified 87.7% of people already diagnosed with Parkinson's
 
 In most people with Parkinson's, nerve cells fill with clumps of a protein called {{alpha-synuclein}}. Until recently, these clumps could only be detected through examining the brain after death.
 
-A newer technique called the {{seed amplification assay}} might be a way around that. First, a sample of a patient's spinal fluid is taken. Then, a supply of normal alpha-synuclein protein is added in. If there is any misfolded alpha-synuclein within the sample, it will act as a seed and misfold the added protein sample continuously until it can be detected within the sample. 
+A newer technique called the {{seed amplification assay}} might be a way around that. First, a sample of a patient's spinal fluid is taken. Then, a supply of normal alpha-synuclein protein is added in. If there is any misfolded alpha-synuclein within the sample, it will act as a seed and misfold the added protein sample continuously until it can be detected within the sample.
 
-The goal of this study was to see if this method is reliable enough to be used on a broader scale. 
+The goal of this study was to see if this method is reliable enough to be used on a broader scale.
 
 ## What they did
 

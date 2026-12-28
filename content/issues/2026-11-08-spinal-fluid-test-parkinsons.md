@@ -15,7 +15,7 @@ papers:
 draft: true
 ---
 
-Right now, there is no available blood test or scan that can reliably diagnose Parkinson's. The current method involves an examination by a neurologist, followed by a medication trial and diagnosis. In a substantial proportion of cases, often cited to be above 10%, [that judgement](https://pmc.ncbi.nlm.nih.gov/articles/PMC11970931/) can turn out to be wrong.
+Right now, there is no available blood test or scan that can reliably diagnose Parkinson's. The current method involves an examination by a neurologist, followed by a medication trial and diagnosis. In a substantial proportion of cases, often cited to be above 10%, [that judgment](https://pmc.ncbi.nlm.nih.gov/articles/PMC11970931/) can turn out to be wrong.
 
 In this study, researchers ran a test on {{Cerebrospinal fluid|cerebrospinal fluid}} from more than a thousand people and asked a simple question: can we detect the disease itself rather than the symptoms it causes?
 
@@ -33,14 +33,14 @@ The goal of this study was to see if this method is reliable enough to be used o
 
 ## What they did
 
-The team used samples taken from the Parkinson's Progression Markers Initiative, an international study that has been collecting fluid, scans, and clinical data from the same participants for years. 
+The team used samples taken from the Parkinson's Progression Markers Initiative, an international study that has been collecting fluid, scans, and clinical data from the same participants for years.
 
 They tested the assay method on 1,123 participants. 1,104 gave a clear result out of this sample, across several groups:
 
 - people clinically diagnosed with Parkinson's
 - healthy volunteers
 - people who carried gene varients that are linked to Parkinson's, such as {{LRRK2}} and {{GBA1|GBA1.}}
-- people in the {{prodromal}} stage: yet to be diagnosed but carrying warning signs such as {{REM sleep behaviour disorder}} or a lost sense of smell
+- people in the {{prodromal}} stage: yet to be diagnosed but carrying warning signs such as {{REM sleep behavior disorder}} or a lost sense of smell
 
 Each sample was scored positive or negative, and the results were compared against what was already known about each person.
 
@@ -59,7 +59,7 @@ Three things jump out of that table.
 
 In typical Parkinson's it is very accurate indeed. Among people with the usual presentation who had also lost their sense of smell, it came back positive 98.6% of the time, while fewer than four in a hundred healthy volunteers did.
 
-It also sees the disease before a diagnosis, though only once warning signs have appeared. Of 51 people who had {{REM sleep behaviour disorder}} or a lost sense of smell without a diagnosis, 44 tested positive. Their brains already carried the biological signature.
+It also sees the disease before a diagnosis, though only once warning signs have appeared. Of 51 people who had {{REM sleep behavior disorder}} or a lost sense of smell without a diagnosis, 44 tested positive. Their brains already carried the biological signature.
 
 That is different from simply carrying a risky gene. Among 310 people who had a Parkinson's-linked gene variant but no symptoms of any kind, only 25, or 8%, tested positive. The assay is not a crystal ball for anyone with a family history. It appears to turn positive somewhere between carrying risk and showing the first subtle signs, which makes *when* it flips the interesting question.
 
@@ -71,7 +71,7 @@ The most immediate consequence is for research rather than for the clinic.
 
 Every trial of a {{disease-modifying treatment}} faces the same problem: by the time someone is diagnosed, a large share of their {{dopamine}}-producing cells in the {{substantia nigra}} is already gone. Protecting cells that have already died is not possible. If a biological test can identify people years earlier, trials can start earlier, when there is more left to save.
 
-It also helps with a quieter problem. Some people enrolled in Parkinson's trials do not actually have Parkinson's. They have a condition that resembles it. Those participants dilute the results and can make a working drug look useless. A biological entry test would tighten the enrolment.
+It also helps with a quieter problem. Some people enrolled in Parkinson's trials do not actually have Parkinson's. They have a condition that resembles it. Those participants dilute the results and can make a working drug look useless. A biological entry test would tighten the enrollment.
 
 :::caution
 This is not yet a test you can ask for at a routine appointment, and it requires a lumbar puncture, a needle into the lower back, which is not a trivial procedure. A positive result in someone without symptoms also raises a hard question with no good answer yet: what do you tell a healthy person whose spinal fluid says a disease is coming, when nothing exists to stop it?
@@ -87,7 +87,7 @@ It does not prove the prodromal participants will all develop Parkinson's. They 
 
 And that group was small. Fifty-one people is enough to be interesting and not enough to be certain. Shift a handful of results either way and 86% becomes 78%, or 94%. Treat it as a direction of travel, not a statistic.
 
-Finally, nobody has shown it works outside a research setting yet. The people running these assays were specialists using standardised samples. Reproducing that in ordinary hospital laboratories is a separate undertaking.
+Finally, nobody has shown it works outside a research setting yet. The people running these assays were specialists using standardized samples. Reproducing that in ordinary hospital laboratories is a separate undertaking.
 
 ## What to watch next
 
@@ -95,7 +95,7 @@ Keep an eye on the move away from lumbar punctures. Groups are working on versio
 
 Then there's the follow-up. The prodromal participants who tested positive are being tracked. What happens to them over the next five to ten years is the real test of whether this predicts anything.
 
-Finally, watch how trials change. Expect new studies that require a positive assay to enrol, and expect some earlier failed trials to be reconsidered in light of who was actually in them.
+Finally, watch how trials change. Expect new studies that require a positive assay to enroll, and expect some earlier failed trials to be reconsidered in light of who was actually in them.
 
 :::plain
 A laboratory test can now detect the protein damage behind Parkinson's in a sample of spinal fluid, including in people who have not yet been diagnosed. Even though it does not treat anything, it is an important advancement, since finding the disease early is the thing many future treatments will depend on.

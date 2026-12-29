@@ -129,6 +129,10 @@ code {
 
 .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 1.5rem; }
 .wrap-narrow { max-width: var(--narrow); }
+/* Every page starts its content the same distance below the rule under its title,
+   and ends the same distance above the footer. Lists end in a row that already has
+   space inside it, so they need less. */
+:root { --page-start: 2.25rem; --page-end: 4rem; --page-end-list: 2.6rem; }
 .center { text-align: center; }
 
 /* --- Header ------------------------------------------------------------- */
@@ -171,6 +175,7 @@ code {
 .tool-btn.is-active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .theme-btn { font-size: 1rem; }
 .theme-icon::before { content: "◐"; }
+@media (min-width: 901px) { .theme-btn { margin-right: -.6rem; } }
 
 .nav-toggle {
   display: none; align-items: center; gap: .5rem; background: var(--surface);
@@ -208,7 +213,7 @@ code {
 .btn-quiet:hover { border-color: var(--accent); color: var(--accent); }
 
 /* --- Hero --------------------------------------------------------------- */
-.hero { padding: clamp(2.2rem, 5vw, 3.4rem) 0 0; background: var(--bg); }
+.hero { padding: clamp(2.5rem, 6vw, 4rem) 0 0; background: var(--bg); }
 .hero-inner {
   display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 1.2rem clamp(2rem, 6vw, 5rem); align-items: end;
@@ -256,8 +261,8 @@ code {
   font-family: var(--font-serif); font-style: italic; font-weight: 400;
   font-size: 1.15em; color: var(--text-soft); margin: 0;
 }
-.section-link { font-size: .92em; font-weight: 600; }
-.more-link { margin: .4rem 0 0; font-weight: 600; font-size: .95em; }
+.section-link { font-size: 1.1em; font-weight: 600; }
+.more-link { margin: .4rem 0 0; font-weight: 600; font-size: 1em; }
 
 /* --- Feature card ------------------------------------------------------- */
 .feature {
@@ -318,7 +323,7 @@ a.tag:hover { color: var(--accent); text-decoration-color: currentColor; }
 
 
 /* --- Subscribe ---------------------------------------------------------- */
-.subscribe { background: none; color: inherit; padding: 2.5rem 0 3.5rem; border-top: 1px solid var(--border); }
+.subscribe { background: none; color: inherit; padding: clamp(2.5rem, 5vw, 3.5rem) 0 var(--page-end); border-top: 1px solid var(--border); }
 
 /* --- Email sign-up ------------------------------------------------------ */
 .signup { margin: 3rem 0 0; padding: 1.6rem 0 0; border-top: 1px solid var(--border); }
@@ -348,7 +353,8 @@ a.tag:hover { color: var(--accent); text-decoration-color: currentColor; }
   background: var(--warn-soft); border: 1px solid var(--warn-line); color: var(--warn-ink);
 }
 .subscribe-more { margin: 1.6rem 0 0; color: var(--text-soft); font-size: .95em; }
-.signup-page { padding-top: 2.2rem; padding-bottom: 4rem; }
+.signup-page { padding-top: var(--page-start); padding-bottom: var(--page-end); }
+.signup-next ul, .signup-next li:last-child { margin-bottom: 0; }
 .signup-next { margin-top: 2.5rem; }
 .signup-next h2 { font-family: var(--font-serif); font-size: 1.25em; margin: 0 0 .6em; }
 .signup-next li { margin: 0 0 .55em; color: var(--text-soft); line-height: 1.6; }
@@ -362,8 +368,10 @@ a.tag:hover { color: var(--accent); text-decoration-color: currentColor; }
 .page-head h1 { font-family: var(--font-serif); font-size: clamp(2.1rem, 5vw, 3.1rem); font-weight: 500;
   letter-spacing: -.01em; }
 .page-lede { font-size: 1.08em; color: var(--text-soft); max-width: 60ch; margin: 0; }
-.page-body, .page-list { padding-top: 2.25rem; }
-.page-list { padding-bottom: 2.5rem; }
+.page-body, .page-list { padding-top: var(--page-start); }
+.page-body { padding-bottom: var(--page-end); }
+.page-body > .prose > :last-child { margin-bottom: 0; }
+.page-list { padding-bottom: var(--page-end-list); }
 
 /* --- Issue page --------------------------------------------------------- */
 .issue-header { padding: clamp(2.5rem, 6vw, 4rem) 0 1.8rem; }
@@ -535,7 +543,7 @@ a.tag:hover { color: var(--accent); text-decoration-color: currentColor; }
 @media (max-width: 640px) { .pager { grid-template-columns: 1fr; } .pager-next { text-align: left; } }
 
 /* --- Archive ------------------------------------------------------------ */
-.archive { padding-top: 2.5rem; padding-bottom: 4rem; }
+.archive { padding-top: var(--page-start); padding-bottom: var(--page-end-list); }
 .archive-controls { display: grid; gap: 1rem; margin-bottom: 1.2rem; }
 .search-wrap { position: relative; }
 .search-wrap input {
@@ -556,6 +564,7 @@ a.tag:hover { color: var(--accent); text-decoration-color: currentColor; }
 .results-count { font-size: .87em; color: var(--muted); margin: 0 0 1.5rem; }
 
 .arch-year { margin-bottom: 2.5rem; }
+.arch-year:last-child { margin-bottom: 0; }
 .year-head {
   font-family: var(--font-serif); font-size: 1.5em; font-weight: 500; color: var(--text);
   padding-bottom: .5rem; margin-bottom: .3rem; border-bottom: 2px solid var(--text);
@@ -563,10 +572,11 @@ a.tag:hover { color: var(--accent); text-decoration-color: currentColor; }
 }
 .arch-list { list-style: none; margin: 0; padding: 0; }
 .arch-row { border-bottom: 1px solid var(--border); }
+.arch-year:last-child .arch-row:last-child { border-bottom: 0; }
 .arch-row[hidden] { display: none; }
 .arch-link {
   display: grid; grid-template-columns: 4.5rem 1fr auto; gap: 1.2rem; align-items: start;
-  padding: 1.4rem .6rem; text-decoration: none; color: var(--text); border-radius: var(--radius-sm);
+  padding: 1.4rem 0; text-decoration: none; color: var(--text); border-radius: var(--radius-sm);
 }
 .arch-link:hover { background: var(--surface-alt); color: var(--text); }
 .arch-no {
@@ -589,8 +599,7 @@ a.tag:hover { color: var(--accent); text-decoration-color: currentColor; }
 
 /* --- Topics ------------------------------------------------------------- */
 .topic-grid {
-  display: grid; gap: 0; padding: 2rem 0 4rem; grid-template-columns: 1fr;
-  border-top: 1px solid var(--text);
+  display: grid; gap: 0; padding: var(--page-start) 0 var(--page-end-list); grid-template-columns: 1fr;
 }
 .topic-card {
   display: block; padding: 1.3rem 0; background: none; border: 0;
@@ -604,7 +613,11 @@ a.tag:hover { color: var(--accent); text-decoration-color: currentColor; }
 .topic-latest { font-size: .84em; color: var(--muted); margin: 0; }
 
 /* --- Glossary page ------------------------------------------------------ */
-.gl-jump { display: flex; flex-wrap: wrap; gap: .3rem; padding: 2rem 0 1.2rem; }
+/* Each letter sits in the middle of a wide tap target, so the row is pulled left
+   until the letter itself lines up with the search box. */
+.page-glossary .gl-wrap { padding-bottom: var(--page-end-list); }
+.gl-wrap > .gl-group:last-of-type { margin-bottom: 0; }
+.gl-jump { display: flex; flex-wrap: wrap; gap: .3rem; padding: 2rem 0 1.2rem; margin-left: -.6rem; }
 .gl-jump a {
   display: grid; place-items: center; min-width: 2rem; height: 2.2rem;
   font-family: var(--font-serif); font-size: 1.12em; text-decoration: none;
@@ -648,8 +661,8 @@ a.tag:hover { color: var(--accent); text-decoration-color: currentColor; }
   padding: clamp(2.2rem, 5vw, 3rem) 0 2.2rem; font-size: .94em;
 }
 .colophon {
-  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 1.8rem clamp(2rem, 7vw, 6rem);
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 1.8rem clamp(2rem, 6vw, 5rem);
 }
 @media (max-width: 720px) { .colophon { grid-template-columns: 1fr; } }
 .footer-name { font-family: var(--font-serif); font-size: 1.3em; font-weight: 550; margin: 0 0 .5rem; }
@@ -689,7 +702,8 @@ a.tag:hover { color: var(--accent); text-decoration-color: currentColor; }
 }
 
 /* --- Ask a question ----------------------------------------------------- */
-.ask-page { padding-top: 2.5rem; padding-bottom: 4rem; }
+.ask-page { padding-top: var(--page-start); padding-bottom: var(--page-end); }
+.ask-page > .callout:last-child { margin-bottom: 0; }
 .ask-what { margin-bottom: 2.5rem; }
 .ask-what h2 { font-size: 1.15em; margin-bottom: .8em; }
 .ask-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
@@ -727,7 +741,7 @@ a.tag:hover { color: var(--accent); text-decoration-color: currentColor; }
 .brand-name { font-family: var(--font-serif); font-size: 1.5em; font-weight: 600; letter-spacing: -.01em; }
 
 .feature-title { margin-top: .25em; }
-.feature-more { margin: 1.4rem 0 0; font-family: var(--font-sans); font-size: .92em; font-weight: 600; }
+.feature-more { margin: 1.4rem 0 0; font-family: var(--font-sans); font-size: 1em; font-weight: 600; }
 .feature-more a { text-decoration: none; }
 .feature-more a:hover { text-decoration: underline; }
 .feature .tags { margin-bottom: 0; }
@@ -737,6 +751,7 @@ a.tag:hover { color: var(--accent); text-decoration-color: currentColor; }
 .card-title { font-size: 1.4em; }
 .card-foot { margin-top: .9rem; }
 .recent { background: none; }
+.topic-card:first-child { padding-top: 0; }
 .topic-card:last-child { border-bottom: 0; }
 
 /* Quiet closing note */
@@ -776,9 +791,9 @@ a.tag:hover { color: var(--accent); text-decoration-color: currentColor; }
 .draft-banner strong { color: var(--warn-ink); }
 
 /* --- Sources page ------------------------------------------------------- */
-.sources { padding-top: 2.5rem; padding-bottom: 4rem; }
+.sources { padding-top: var(--page-start); padding-bottom: var(--page-end); }
 .src-issue { padding-top: 1.6rem; margin-bottom: 2.4rem; border-top: 1px solid var(--text); }
-.src-issue:first-child { padding-top: 1.2rem; }
+.src-issue:first-child { padding-top: 0; border-top: 0; }
 .src-head { margin-bottom: 1.1rem; }
 .src-no {
   font-family: var(--font-serif); font-style: italic; font-size: .98em;
@@ -797,7 +812,7 @@ a.tag:hover { color: var(--accent); text-decoration-color: currentColor; }
    screens do not feel packed. Desktop is unchanged. */
 @media (max-width: 640px) {
   body { line-height: 1.7; }
-  .hero { padding: 2.9rem 0 2.4rem; }
+  .hero { padding: 2.6rem 0 2.4rem; }
   .hero-title { margin-bottom: .45em; }
   .hero-tagline { line-height: 1.6; margin-bottom: 1.5rem; }
   .section-head { margin-bottom: 2.1rem; }
@@ -813,7 +828,7 @@ a.tag:hover { color: var(--accent); text-decoration-color: currentColor; }
   .prose p { margin-bottom: 1.35em; }
   .prose li { margin-bottom: .7em; }
   .callout { margin: 2.3em 0; }
-  .arch-link { padding: 1.6rem .2rem; gap: .6rem; }
+  .arch-link { padding: 1.6rem 0; gap: .6rem; }
   .arch-summary { line-height: 1.6; }
   .filters { gap: .55rem; }
   .gl-entry { padding: 1.2rem 0; }

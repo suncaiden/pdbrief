@@ -1890,7 +1890,7 @@ def build_sources_page(cfg, issues):
     lede = ("Information and links to the original studies that %s has covered so far."
             % esc(cfg["title"]))
 
-    content = """<div class="page-head"><div class="wrap">
+    content = """<div class="page-head"><div class="wrap wrap-narrow">
       <h1>Sources</h1>
       <p class="page-lede">%s</p>
     </div></div>
@@ -1937,13 +1937,13 @@ def build_glossary(cfg, entries):
         blocks.append('<section class="gl-group"><h2 id="letter-%s" class="gl-letter">%s</h2>'
                       '<dl class="gl-list">%s</dl></section>' % (letter, letter, items))
 
-    content = """<div class="page-head"><div class="wrap">
+    content = """<div class="page-head"><div class="wrap wrap-narrow">
       <h1>Glossary</h1>
       <p class="page-lede">Definitions for the terms that keep coming up in Parkinson&rsquo;s
       research. Inside an issue, tap any word with a dotted underline to see its meaning
       without leaving the page.</p>
     </div></div>
-    <div class="wrap wrap-narrow">
+    <div class="wrap wrap-narrow gl-wrap">
       <nav class="gl-jump" aria-label="Jump to letter">%s</nav>
       <div class="search-wrap gl-search-wrap">
         <label class="sr-only" for="gloss-search">Search the glossary</label>
@@ -1976,7 +1976,7 @@ def build_404(cfg, issues):
         lede = ("The link might be old, or there could be a typo in the address. "
                 "Every issue is listed in the archive.")
         button = '<p><a class="btn btn-primary" href="/archive/">Go to the archive</a></p>'
-        recent = """<div class="wrap">
+        recent = """<div class="wrap page-list">
       <div class="section-head"><h2 class="section-title">Recent issues</h2></div>
       <div class="card-grid">%s</div>
     </div>""" % "".join(issue_card(it) for it in issues[:3])

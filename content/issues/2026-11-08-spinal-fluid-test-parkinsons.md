@@ -11,7 +11,8 @@ papers:
     journal: "The Lancet Neurology"
     year: 2023
     doi: "10.1016/S1474-4422(23)00109-6"
-    access: "Free abstract"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10627170/"
+    access: "Free full text on PubMed Central"
 draft: true
 ---
 

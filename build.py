@@ -662,7 +662,7 @@ LAYOUT = """<!doctype html>
 <meta property="og:image:alt" content="{{social_alt}}">
 <meta name="twitter:image" content="{{social_image}}">
 <meta name="theme-color" content="#fcfaf5" id="theme-color">
-<link rel="alternate" type="application/rss+xml" title="{{site_title}} weekly issues" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="{{site_title}} issues" href="/feed.xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/assets/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -1380,11 +1380,11 @@ def subscribe_block(cfg):
       <p class="subscribe-more">Everything published so far is in the <a href="/archive/">archive</a>.%s</p>
     </div></section>""" % (signup_box(cfg, "home"), tail))
     if cfg.get("subscribe_url"):
-        lead = ('A new issue comes out every week. <a href="%s" target="_blank" rel="noopener">Get '
+        lead = ('New issues come out regularly. <a href="%s" target="_blank" rel="noopener">Get '
                 'it by email</a>, or catch up in the <a href="/archive/">archive</a>.'
                 % esc(cfg["subscribe_url"]))
     else:
-        lead = ('A new issue comes out every week, and everything so far is in the '
+        lead = ('New issues come out regularly, and everything so far is in the '
                 '<a href="/archive/">archive</a>.')
     tail = (" If you&rsquo;ve seen a study worth covering, or something here didn&rsquo;t make "
             "sense, %s." % ask) if ask else ""

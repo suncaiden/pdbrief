@@ -1,6 +1,6 @@
 # PD Brief
 
-The website for **pdbrief.org** — an independent weekly summary of newly published
+The website for **pdbrief.org** — an independent summary of newly published
 Parkinson's disease research, written for people without a scientific background.
 
 You write each issue as a Markdown file. A small Python script turns the whole

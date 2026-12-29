@@ -30,8 +30,6 @@ In a {{blinding|double-blind}} trial, neither the participants nor the researche
 
 Many headlines about Parkinson's come from research on mice, rats, or cells in a dish. This research is important because it is where many new treatments begin. However, most of them do not end up working in people. Several drugs have protected rodents from Parkinson's-like damage, but none has been proven to slow or stop the disease in humans.
 
-Before getting excited about a headline, check who or what was being studied.
-
 ## 5. Did it measure what matters to patients?
 
 Some studies measure how well a person moves, sleeps, or gets through the day. Others measure something in a brain scan or a blood sample, which is often faster and cheaper. These measurements can be useful, but a drug can change a number on a scan without improving anybody's daily life.

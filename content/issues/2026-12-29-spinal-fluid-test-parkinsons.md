@@ -1,7 +1,7 @@
 ---
 # Figures verified against the paper (PMC10627170) on 2 September 2026.
 title: "A spinal fluid test that spots Parkinson's before diagnosis"
-date: "2026-11-08"
+date: "2026-12-29"
 slug: "spinal-fluid-test-parkinsons"
 summary: "A test that detects misfolded alpha-synuclein in spinal fluid identified Parkinson's in 88% of people who had it, and was positive in most people who had warning signs but no diagnosis."
 topics: [Biomarkers, Diagnosis, Early Detection]
@@ -13,12 +13,11 @@ papers:
     doi: "10.1016/S1474-4422(23)00109-6"
     url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10627170/"
     access: "Free full text on PubMed Central"
-draft: true
 ---
 
 Right now, there is no available blood test or scan that can reliably diagnose Parkinson's. The current method involves an examination by a neurologist, followed by a medication trial and diagnosis. In a substantial proportion of cases, often cited to be above 10%, [that judgment](https://pmc.ncbi.nlm.nih.gov/articles/PMC11970931/) can turn out to be wrong.
 
-In this study, researchers ran a test on {{Cerebrospinal fluid|cerebrospinal fluid}} from more than a thousand people and asked a simple question: can we detect the disease itself rather than the symptoms it causes?
+In this study, researchers ran a test on {{Cerebrospinal fluid|cerebrospinal fluid}} from more than a thousand people in order to find out if Parkinson's can be detected and diagnosed in a new way.
 
 :::key
 The test correctly identified 87.7% of people already diagnosed with Parkinson's, and was negative in 96.3% of healthy volunteers. In a small group who had warning signs but no diagnosis, 44 of 51 tested positive, which suggests that it can give early predictions of the disease.
@@ -42,7 +41,7 @@ These were the groups that were tested:
 
 - Diagnosed w/ Parkinson's
 - healthy volunteers
-- people who carried gene variants linked to Parkinson's, such as {{LRRK2}} and {{GBA1|GBA1.}}
+- people who carried gene variants linked to Parkinson's, such as {{LRRK2}} and {{GBA1}}
 - people in the {{prodromal}} stage: yet to be diagnosed but carrying warning signs such as {{REM sleep behavior disorder}} or a lost sense of smell
 
 Each sample was then scored either positive or negative for the misfolded clumps of protein. Each participant's assay results  were compared to their actual diagnosis.
@@ -60,7 +59,7 @@ Each sample was then scored either positive or negative for the misfolded clumps
 
 This table shows that the assay is pretty accurate when analyzing participants with typical Parkinson's. In patients with Parkinson's who had lost their sense of smell, it reported correctly a positive 98.6% of  the time.
 
-This method can also detect the disease prior to a full diagnosis when warning signs are present. Out of 51 people who had {{REM sleep behavior disorder}} or a lost sense of smell without a diagnosis, 44 tested positive, which is around 85%.
+This method can also detect the disease prior to a full diagnosis when warning signs are present. Out of 51 people who had {{REM sleep behavior disorder}} or a lost sense of smell without a diagnosis, 44 tested positive, which is around 86%.
 
 ## What this doesn't tell us
 
@@ -68,7 +67,7 @@ This was a {{cohort study}}, not a trial over a long period. This means that the
 
 Furthermore, this assay method does not measure severity or predict the progression of the disease. It labels each result as either positive or negative for protein clumping, but does not provide any other insight for the patient.
 
-Finally, there is no available evidence to show that it works inside an outside environment. Further testing with this method in a research setting is required before trying to reproduce these results in a setting like a hospital or clinic.
+Finally, there isn't much evidence to show that it works inside an outside environment. Further testing with this method in a research setting is required before trying to reproduce these results in a setting like a hospital or clinic.
 
 ## **Why this result matters**
 

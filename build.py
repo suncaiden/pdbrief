@@ -1835,7 +1835,7 @@ def build_topic_page(cfg, topic, items):
       <h1>%s</h1>
       <p class="page-lede">%d issue%s on this topic, newest first.</p>
     </div></div>
-    <div class="wrap">
+    <div class="wrap page-list">
       <div class="section-head"><h2 class="section-title">Issues on this topic</h2></div>
       <div class="card-grid">%s</div>
     </div>""" % (

@@ -230,6 +230,18 @@ code {
 .hero-note {
   font-family: var(--font-serif); font-style: italic; font-size: .95em; color: var(--muted); margin: 0;
 }
+/* Side by side, the two columns share a top and a bottom: the first line on each
+   side starts level, and the byline sits on the headline's last line. The padding
+   makes up for the larger type having more space above and below its letters. */
+@media (min-width: 761px) {
+  .hero-inner { --hero-size: clamp(2.1rem, 4vw, 3.125rem); align-items: stretch; }
+  .hero-title { font-size: var(--hero-size); line-height: 1.24; }
+  .hero-side {
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: calc(var(--hero-size) * .34 - .4rem) 0 calc(var(--hero-size) * .185 - .37rem);
+  }
+  .hero-tagline { line-height: 1.47; margin-bottom: .3rem; }
+}
 
 /* --- Sections ----------------------------------------------------------- */
 .latest, .recent { padding: clamp(2.5rem, 6vw, 4rem) 0; }
@@ -350,7 +362,8 @@ a.tag:hover { color: var(--accent); text-decoration-color: currentColor; }
 .page-head h1 { font-family: var(--font-serif); font-size: clamp(2.1rem, 5vw, 3.1rem); font-weight: 500;
   letter-spacing: -.01em; }
 .page-lede { font-size: 1.08em; color: var(--text-soft); max-width: 60ch; margin: 0; }
-.page-body { padding-top: 2.25rem; }
+.page-body, .page-list { padding-top: 2.25rem; }
+.page-list { padding-bottom: 2.5rem; }
 
 /* --- Issue page --------------------------------------------------------- */
 .issue-header { padding: clamp(2.5rem, 6vw, 4rem) 0 1.8rem; }

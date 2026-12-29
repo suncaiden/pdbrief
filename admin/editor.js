@@ -1291,6 +1291,27 @@
     }).catch(failed);
   }
 
+  // Coming back to a desk left open: if the file was changed elsewhere and there
+  // is nothing unsaved here, load the newer version. Otherwise the next Save
+  // would put the old text back over it.
+  function refreshIfChanged() {
+    var file = state.file;
+    if (!file || state.dirty || state.saving) return;
+    api("/api/issue/" + encodeURIComponent(file)).then(function (data) {
+      if (data.error || !data.mtime || !(data.mtime > state.mtime)) return;
+      if (state.file !== file || state.dirty || state.saving) return;
+      var scroller = document.querySelector(".edit-scroll"), top = scroller.scrollTop;
+      fill(data);
+      scroller.scrollTop = top;
+      loadList(file);
+      toast("This issue was changed outside this window, so the newer version is showing.");
+    }).catch(function () { /* saving reports a desk that is down */ });
+  }
+  window.addEventListener("focus", refreshIfChanged);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) refreshIfChanged();
+  });
+
   $("btn-new").addEventListener("click", function () {
     if (state.dirty && !confirm("This issue has changes you have not saved. Start a new one anyway?")) return;
     api("/api/new").then(function (res) {

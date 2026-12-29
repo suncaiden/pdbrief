@@ -234,6 +234,8 @@ code {
 /* --- Sections ----------------------------------------------------------- */
 .latest, .recent { padding: clamp(2.5rem, 6vw, 4rem) 0; }
 .latest, .recent { background: none; }
+/* The section above already leaves its own space, so the two do not add up. */
+.latest + .recent { padding-top: 0; }
 .section-head {
   display: flex; align-items: baseline; justify-content: space-between;
   gap: 1rem; margin-bottom: 1.8rem; flex-wrap: wrap;
@@ -243,7 +245,7 @@ code {
   font-size: 1.15em; color: var(--text-soft); margin: 0;
 }
 .section-link { font-size: .92em; font-weight: 600; }
-.more-link { margin: 1.8rem 0 0; font-weight: 600; font-size: .95em; }
+.more-link { margin: .4rem 0 0; font-weight: 600; font-size: .95em; }
 
 /* --- Feature card ------------------------------------------------------- */
 .feature {
@@ -284,7 +286,7 @@ code {
 .card-title a { color: inherit; text-decoration: none; }
 .card-title a:hover { color: var(--accent); }
 .card-summary { color: var(--text-soft); font-size: .95em; line-height: 1.55; margin-bottom: .9rem; }
-.card-source { font-size: .84em; color: var(--muted); margin-bottom: 1rem; }
+.card-source { font-size: .84em; color: var(--muted); margin-bottom: 0; }
 .card-source-label { font-weight: 650; color: var(--text-soft); }
 .card-more { color: var(--accent); font-weight: 600; }
 .card-foot { margin-top: auto; display: flex; flex-direction: column; gap: .9rem; }
@@ -790,7 +792,6 @@ a.tag:hover { color: var(--accent); text-decoration-color: currentColor; }
   .card { padding: 1.9rem 0; }
   .card-title { margin: .6em 0 .5em; }
   .card-summary { line-height: 1.65; margin-bottom: 1.1rem; }
-  .card-source { margin-bottom: 1.2rem; }
   .tags { row-gap: .45rem; }
   .page-lede { line-height: 1.7; }
   .issue-summary { line-height: 1.65; }

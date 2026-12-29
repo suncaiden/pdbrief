@@ -42,24 +42,22 @@ They tested the assay method on 1,123 participants. 1,104 gave a clear result ou
 - people who carried gene varients that are linked to Parkinson's, such as {{LRRK2}} and {{GBA1|GBA1.}}
 - people in the {{prodromal}} stage: yet to be diagnosed but carrying warning signs such as {{REM sleep behavior disorder}} or a lost sense of smell
 
-Each sample was scored positive or negative, and the results were compared against what was already known about each person.
+Each sample was then scored either positive or negative, and the results were compared against the information that was previously known about each person. 
 
 ## What they found
 
 | Group tested | Share who tested positive |
 | --- | --- |
-| Diagnosed Parkinson's, overall | 87.7% |
-| Diagnosed Parkinson's, with reduced sense of smell | 98.6% |
+| Overall diagnosed Parkinson's | 87.7% |
+| Diagnosed Parkinson's with reduced sense of smell | 98.6% |
 | Healthy volunteers | 3.7% |
 | Carriers of LRRK2 variants with Parkinson's | 67.5% |
-| Warning signs but no diagnosis | 86% (44 of 51) |
-| Gene carriers with no symptoms at all | 8% (25 of 310) |
+| Prodromal stage (no diagnosis yet) | 86% (44 of 51) |
+| Gene carriers (no symptoms) | 8% (25 of 310) |
 
-Three things jump out of that table.
+This table shows that the assay is very accurate when analyzing participants with typical Parkinson's. Furthermore, it reported a positive 98.6% of  the time with Parkinson's patients who had also lost their sense of smell. Healthy volunteers had a low false positive rate at around 4%, though some may have been in a very early stage of the disease unbeknownst to the authors of the study at the time. 
 
-In typical Parkinson's it is very accurate indeed. Among people with the usual presentation who had also lost their sense of smell, it came back positive 98.6% of the time, while fewer than four in a hundred healthy volunteers did.
-
-It also sees the disease before a diagnosis, though only once warning signs have appeared. Of 51 people who had {{REM sleep behavior disorder}} or a lost sense of smell without a diagnosis, 44 tested positive. Their brains already carried the biological signature.
+In addition, this method can detect the disease prior to a full diagnosis when warning signs are present. Out of 51 people who had {{REM sleep behavior disorder}} or a lost sense of smell without a diagnosis, 44 tested positive, which is around 85%. 
 
 That is different from simply carrying a risky gene. Among 310 people who had a Parkinson's-linked gene variant but no symptoms of any kind, only 25, or 8%, tested positive. The assay is not a crystal ball for anyone with a family history. It appears to turn positive somewhere between carrying risk and showing the first subtle signs, which makes *when* it flips the interesting question.
 

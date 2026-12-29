@@ -17,10 +17,10 @@ papers:
 
 In 2024, a French trial reported that a drug that is used to treat diabetes appeared to stop symptoms from getting worse, a surprising result considering Parkinson's continually gets worse over time. Optimism for future developments with that class of drug rested on a larger trial of a very similar one, exenatide, which was published in early 2025.
 
-That exenatide trial found no reportable benefit for Parkinson's. Then, in May 2026, the paper was flagged and placed under review.
+That exenatide trial found no reportable benefit for Parkinson's. Then, in June 2026, the paper was flagged and placed under review.
 
 :::key
-A {{phase 3 trial}} of exenatide followed 194 people for almost two years, but made no perceivable difference to Parkinson's symptoms when compared with placebo treatments. Separately, in May 2026, *The Lancet* added an {{Expression of concern|expression of concern}} to the paper after inspectors at one of the hospitals the study was held at found serious problems with how trials there were run.
+A {{phase 3 trial}} of exenatide followed 194 people for almost two years, but made no perceivable difference to Parkinson's symptoms when compared with placebo treatments. Separately, in June 2026, *The Lancet* added an {{Expression of concern|expression of concern}} to the paper after inspectors at one of the hospitals the study was held at found serious problems with how trials there were run.
 :::
 
 ## A promising drug

@@ -52,7 +52,7 @@
         <label class="fl" for="f-title">Headline</label>
         <textarea id="f-title" class="fi fi-title" rows="2"
                   placeholder="Say what happened, in plain language"></textarea>
-        <p class="fh">The first thing a reader sees, on the homepage and in search results.</p>
+        <p class="fh">The first thing a reader sees, on the homepage and at the top of the issue.</p>
       </section>
 
       <section class="field-row">
@@ -73,6 +73,19 @@
                   placeholder="Two or three sentences a reader could take away on their own"></textarea>
         <p class="fh">Shown on the homepage, in the archive, in the feed, and in Google.
           <span class="counter" id="summary-count"></span></p>
+      </section>
+
+      <section class="field-block">
+        <label class="fl" for="f-search">Title for Google <span class="fl-opt">optional</span></label>
+        <input id="f-search" class="fi" type="text" placeholder="same as the headline">
+        <p class="fh">Only search results use this. Put in the words people would type, like the
+          drug or test and &ldquo;Parkinson&rsquo;s&rdquo;. Your headline stays as it is.
+          <span class="counter" id="search-count"></span></p>
+        <div class="g-result" aria-label="How this issue could look in Google">
+          <p class="g-site">PD Brief <span id="g-url"></span></p>
+          <p class="g-title" id="g-title"></p>
+          <p class="g-desc" id="g-desc"></p>
+        </div>
       </section>
 
       <section class="field-block">

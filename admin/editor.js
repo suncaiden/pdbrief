@@ -21,7 +21,7 @@
 
   var els = {
     title: $("f-title"), date: $("f-date"), slug: $("f-slug"),
-    summary: $("f-summary"), topic: $("f-topic"), compose: $("compose"),
+    summary: $("f-summary"), search: $("f-search"), topic: $("f-topic"), compose: $("compose"),
     draft: $("f-draft"), chips: $("topic-chips"), papers: $("papers"),
     list: $("issue-list"), saveState: $("save-state"), saveBtn: $("btn-save")
   };
@@ -980,6 +980,7 @@
       date: els.date.value,
       slug: els.slug.value.trim() || slugify(els.title.value),
       summary: els.summary.value.trim(),
+      search_title: els.search.value.trim(),
       topics: state.topics.slice(),
       papers: state.papers.slice(),
       draft: els.draft.checked
@@ -991,6 +992,7 @@
     els.date.value = (data.date || "").slice(0, 10);
     els.slug.value = data.slug || "";
     els.summary.value = data.summary || "";
+    els.search.value = data.search_title || "";
     els.draft.checked = !!data.draft;
     setBody(data.body || "");
     state.topics = (data.topics || []).map(String);
@@ -1149,6 +1151,8 @@
     sc.textContent = n ? n + " characters" : "";
     sc.className = "counter" + (n > 300 ? " over" : "");
 
+    showInGoogle(meta);
+
     var seq = ++previewSeq;
     api("/api/preview", {
       method: "POST", headers: { "Content-Type": "application/json" },
@@ -1169,6 +1173,21 @@
     }).catch(function (err) {
       if (seq === previewSeq) previewDown(true, err);
     });
+  }
+
+  // The same rules the site uses: the site's name is added only where it fits.
+  function showInGoogle(meta) {
+    var title = meta.search_title || meta.title || "Your headline appears here";
+    if (title.length <= 52 && title.toLowerCase().indexOf("pd brief") === -1) title += " | PD Brief";
+    var cut = function (text, max) {
+      return text.length > max ? text.slice(0, max).replace(/\s+\S*$/, "") + " \u2026" : text;
+    };
+    $("g-title").textContent = cut(title, 65);
+    $("g-desc").textContent = cut(meta.summary || "Your summary appears here.", 155);
+    $("g-url").textContent = "pdbrief.org \u203a issues \u203a " + (slugify(meta.slug) || "\u2026");
+    var n = (meta.search_title || meta.title).length, count = $("search-count");
+    count.textContent = n ? n + " characters" + (n > 65 ? ". Google cuts titles off around 60." : "") : "";
+    count.className = "counter" + (n > 65 ? " over" : "");
   }
 
   function setHtml(id, html) {
@@ -1505,6 +1524,7 @@
     if (!old.slug) old.slug = slugify(old.title);
     api("/api/new").then(function (res) {
       fill({ title: old.title, date: res.date, slug: old.slug, summary: "", draft: true,
+             search_title: old.search_title,
              topics: old.topics, papers: old.papers, body: "", replaces: oldFile });
       addStandardSections();
       loadList(null);
@@ -1520,7 +1540,7 @@
 
   /* ---------------------------------------------------------------- wiring */
 
-  [els.title, els.date, els.slug, els.summary].forEach(function (el) {
+  [els.title, els.date, els.slug, els.summary, els.search].forEach(function (el) {
     el.addEventListener("input", markDirty);
   });
   els.draft.addEventListener("change", function () {
@@ -1558,6 +1578,7 @@
     var d = backup.meta;
     fill({ file: backup.file, mtime: state.file === backup.file ? state.mtime : null,
            title: d.title, date: d.date, slug: d.slug, summary: d.summary, draft: d.draft,
+           search_title: d.search_title,
            topics: d.topics, papers: d.papers, body: backup.body, replaces: backup.replaces });
     markDirty();
     toast("Unsaved writing restored. Press Save to keep it.");

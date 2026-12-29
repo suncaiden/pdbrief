@@ -98,7 +98,7 @@ def _topic(value):
     return t
 
 
-KNOWN_KEYS = {"title", "date", "slug", "summary", "topics", "papers", "draft"}
+KNOWN_KEYS = {"title", "date", "slug", "summary", "search_title", "topics", "papers", "draft"}
 
 
 def preserved_lines(path):
@@ -147,7 +147,7 @@ def to_frontmatter(meta, comments=None, preserved=None):
     lines = ["---"]
     for line in (comments or []):
         lines.append(line.rstrip())
-    for key in ("title", "date", "slug", "summary"):
+    for key in ("title", "date", "slug", "summary", "search_title"):
         if meta.get(key) not in (None, ""):
             lines.append("%s: %s" % (key, _quote(meta[key])))
 
@@ -240,6 +240,7 @@ def read_issue(filename):
         "date": str(meta.get("date", ""))[:10],
         "slug": str(meta.get("slug") or ""),
         "summary": str(meta.get("summary") or ""),
+        "search_title": str(meta.get("search_title") or ""),
         "topics": [str(t) for t in build.as_list(meta.get("topics"))],
         "papers": papers,
         "draft": str(meta.get("draft", "")).lower() in ("true", "yes", "1"),
@@ -339,6 +340,11 @@ def _render_preview(payload):
     elif len(summary) > 300:
         warnings.append("The summary is %d characters. Under 300 reads best on the homepage."
                         % len(summary))
+    in_google = str(meta.get("search_title") or "").strip() or str(meta.get("title") or "")
+    if in_google.strip() and "parkinson" not in in_google.lower():
+        warnings.append("The title in Google doesn't say Parkinson's, so people searching for "
+                        "it may scroll past. You can add one under Title for Google and keep "
+                        "your headline.")
     if not [t for t in _list(meta.get("topics")) if str(t).strip()]:
         warnings.append("Add at least one topic, so the issue appears on a topic page.")
     if not papers:
@@ -465,6 +471,9 @@ def save_issue(payload):
     source = old_path if (old_path and os.path.exists(old_path)) else path
     keep = existing_comments(source)
     extra = preserved_lines(source)
+    if "search_title" not in meta and os.path.exists(source):
+        # Saved from a desk window opened before this field existed: keep what is there.
+        meta["search_title"] = (read_issue(os.path.basename(source)) or {}).get("search_title")
     text = to_frontmatter(meta, keep, extra) + "\n\n" + body.strip() + "\n"
 
     # The version being replaced goes to the trash first, so it can be restored.

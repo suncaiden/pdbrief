@@ -111,6 +111,18 @@ body {
 .block-head .fl { margin-bottom: 0; }
 .counter { font-size: .74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .counter.over { color: var(--warn-ink); font-weight: 600; }
+.fl-opt { font-weight: 400; color: var(--muted); }
+
+/* A stand-in for a Google result, so the title can be judged where it will be read */
+.g-result {
+  margin-top: .8rem; padding: .85rem 1rem; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); font-family: Arial, sans-serif;
+}
+.g-result p { margin: 0; overflow-wrap: anywhere; }
+.g-site { font-size: .78rem; color: var(--text); }
+.g-site span { color: var(--muted); margin-left: .3rem; }
+.g-title { font-size: 1.1rem; line-height: 1.35; color: var(--accent); margin: .25rem 0 !important; }
+.g-desc { font-size: .84rem; line-height: 1.5; color: var(--text-soft); }
 
 .fi {
   width: 100%; font: inherit; font-size: .93rem; padding: .6rem .75rem;

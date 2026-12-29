@@ -649,6 +649,7 @@ LAYOUT = """<!doctype html>
 <meta name="description" content="{{page_description}}">
 {{author_meta}}
 <link rel="canonical" href="{{canonical}}">
+<meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="{{og_type}}">
 <meta property="og:site_name" content="{{site_title}}">
 <meta property="og:title" content="{{og_title}}">
@@ -658,7 +659,7 @@ LAYOUT = """<!doctype html>
 <meta property="og:image" content="{{social_image}}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{site_title}}: {{site_tagline}}">
+<meta property="og:image:alt" content="{{social_alt}}">
 <meta name="twitter:image" content="{{social_image}}">
 <meta name="theme-color" content="#fcfaf5" id="theme-color">
 <link rel="alternate" type="application/rss+xml" title="{{site_title}} weekly issues" href="/feed.xml">
@@ -783,6 +784,42 @@ def issue_art(slug, crop=False):
     tag = tag[:-1].rstrip(" /") + ' class="art" aria-hidden="true" focusable="false">'
     svg = svg[m.start():].replace(m.group(0), tag, 1)
     return re.sub(r">\s+<", "><", svg.strip())
+
+
+CARD_DIR = os.path.join(ASSETS, "cards")
+CARD_DESIGN = "1"       # raise this after changing the design in cards.py
+
+
+def card_name(it):
+    """The file name of an issue's share picture. It includes a fingerprint of the
+    headline and drawing, so changing either one asks for a new picture."""
+    import hashlib
+    seen = "\n".join([CARD_DESIGN, it["title"], issue_art(it["slug"], crop=True)])
+    return "%s-%s.png" % (it["slug"], hashlib.md5(seen.encode("utf-8")).hexdigest()[:8])
+
+
+def general_image():
+    return "/assets/social-card.png?v=" + SOCIAL_VERSION
+
+
+def share_image(it):
+    """The issue's own share picture, or None if it has not been drawn yet."""
+    name = card_name(it)
+    return "/assets/cards/" + name if os.path.isfile(os.path.join(CARD_DIR, name)) else None
+
+
+def draw_missing_cards():
+    """Only the writing desk calls this. The pictures it draws are then published
+    along with everything else, so the build itself never needs a browser."""
+    import cards
+    with LOCK:
+        cfg, issues = load_config(), list(PUBLISHED)
+    name = cfg.get("editor_name", "").strip()
+    return cards.refresh([
+        {"slug": it["slug"], "title": it["title"], "art": issue_art(it["slug"], crop=True),
+         "path": os.path.join(CARD_DIR, card_name(it)), "site": cfg["title"],
+         "domain": cfg.get("domain") or "", "byline": "By %s" % name if name else "",
+         "logo": os.path.join(ASSETS, "logo.png")} for it in issues])
 
 
 def check_art():
@@ -1049,6 +1086,7 @@ def load_issues(cfg):
             "topics": [str(t) for t in as_list(meta.get("topics"))],
             "papers": papers,
             "summary": str(summary),
+            "search_title": str(meta.get("search_title") or "").strip(),
             "body": body,
             "reading_time": reading_time(body),
             "number": meta.get("issue"),
@@ -1210,7 +1248,10 @@ def load_pages():
 # --------------------------------------------------------------------------
 
 def page_shell(cfg, content, title=None, description=None, path="/",
-               og_type="website", body_class="", extra_head="", extra_body=""):
+               og_type="website", body_class="", extra_head="", extra_body="",
+               search_title=None, image=None):
+    """search_title is what Google shows, when that should differ from the title.
+    image is the picture for shared links; without one the site's own is used."""
     nav_links = "".join(
         '<a class="nav-link%s" href="%s"%s>%s</a>'
         % (" current" if item["href"] == path else "", item["href"],
@@ -1231,17 +1272,18 @@ def page_shell(cfg, content, title=None, description=None, path="/",
         # The homepage carries the tagline too, so search results say what this is.
         full_title = ("%s: %s" % (cfg["title"], cfg["tagline"].rstrip(".")) if path == "/"
                       and cfg.get("tagline") else cfg["title"])
-    elif len(title) > 52:
-        full_title = title          # adding the site name would overflow the result
     else:
-        full_title = "%s | %s" % (title, cfg["title"])
+        full_title = search_title or title
+        # Skip the site name where it would overflow the result or say it twice.
+        if len(full_title) <= 52 and cfg["title"].lower() not in full_title.lower():
+            full_title = "%s | %s" % (full_title, cfg["title"])
     desc = description or cfg["description"]
     return render(
         LAYOUT,
         lang=cfg.get("language", "en"),
         page_title=esc(full_title),
-        og_title=esc(title or cfg["title"]),
-        page_description=esc(plain_text(desc, 155)),
+        og_title=esc(title or full_title),
+        page_description=esc(plain_text(desc, 300)),
         canonical=cfg["url"].rstrip("/") + path,
         og_type=og_type,
         site_title=esc(cfg["title"]),
@@ -1258,7 +1300,9 @@ def page_shell(cfg, content, title=None, description=None, path="/",
         extra_head=extra_head,
         extra_body=extra_body,
         cachebust=CACHEBUST,
-        social_image=cfg["url"].rstrip("/") + "/assets/social-card.png?v=" + SOCIAL_VERSION,
+        social_image=cfg["url"].rstrip("/") + (image or general_image()),
+        social_alt=esc(title if image else "%s: %s" % (
+            cfg["title"], cfg.get("tagline", "").rstrip("."))),
         author_meta=('<meta name="author" content="%s">' % esc(cfg["editor_name"].strip())
                      if cfg.get("editor_name", "").strip() else ""),
         verification=(
@@ -1355,10 +1399,17 @@ def for_editor(reader, editor):
     return editor if INCLUDE_DRAFTS else reader
 
 
+def publisher_schema(cfg):
+    base = cfg["url"].rstrip("/")
+    return {"@type": "Organization", "name": cfg["title"], "url": base + "/",
+            "logo": {"@type": "ImageObject", "url": base + "/assets/logo.png"}}
+
+
 def build_home(cfg, issues):
-    site_schema = {"@context": "https://schema.org", "@type": "WebSite",
-                   "name": cfg["title"], "url": cfg["url"].rstrip("/") + "/",
-                   "description": cfg["description"], "inLanguage": cfg.get("language", "en")}
+    site_schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "name": cfg["title"], "url": cfg["url"].rstrip("/") + "/",
+         "description": cfg["description"], "inLanguage": cfg.get("language", "en")},
+        publisher_schema(cfg)]}
     home_head = ('<script type="application/ld+json">%s</script>'
                  % json.dumps(site_schema, ensure_ascii=False).replace("</", "<\\/"))
 
@@ -1645,19 +1696,19 @@ def build_issue(cfg, it, prev_issue, next_issue):
                 'Next issue</span><span class="pager-title">%s</span></a>'
                 % (next_issue["url"], esc(next_issue["title"]))) if next_issue else "<span></span>"
 
+    picture = share_image(it)
     schema = {
-        "@context": "https://schema.org",
         "@type": "Article",
         "headline": it["title"],
         "description": plain_text(it["summary"], 300),
         "datePublished": it["date"].isoformat(),
         "dateModified": last_changed(it).isoformat(),
-        "image": cfg["url"].rstrip("/") + "/assets/social-card.png",
+        "image": cfg["url"].rstrip("/") + (picture or general_image()),
         "author": ({"@type": "Person", "name": cfg["editor_name"].strip(),
                     "url": cfg["url"].rstrip("/") + "/about/#editor"}
                    if cfg.get("editor_name", "").strip()
                    else {"@type": "Organization", "name": cfg["title"]}),
-        "publisher": {"@type": "Organization", "name": cfg["title"]},
+        "publisher": publisher_schema(cfg),
         "mainEntityOfPage": cfg["url"].rstrip("/") + it["url"],
         "isAccessibleForFree": True,
     }
@@ -1666,10 +1717,17 @@ def build_issue(cfg, it, prev_issue, next_issue):
             {"@type": "ScholarlyArticle", "name": p.get("title", ""),
              "identifier": ("https://doi.org/%s" % p["doi"]) if p.get("doi") else p.get("url", "")}
             for p in it["papers"]]
+    # The same trail readers see above the headline: Archive / this issue.
+    trail = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Archive",
+         "item": cfg["url"].rstrip("/") + "/archive/"},
+        {"@type": "ListItem", "position": 2, "name": it["title"]}]}
     extra_head = ('<meta property="article:published_time" content="%s">'
+                  '<meta property="article:modified_time" content="%s">'
                   '<script type="application/ld+json">%s</script>'
-                  % (it["date"].isoformat(),
-                     json.dumps(schema, ensure_ascii=False).replace("</", "<\\/")))
+                  % (it["date"].isoformat(), last_changed(it).isoformat(),
+                     json.dumps({"@context": "https://schema.org", "@graph": [schema, trail]},
+                                ensure_ascii=False).replace("</", "<\\/")))
     if it.get("is_draft"):
         extra_head = '<meta name="robots" content="noindex, nofollow">' + extra_head
 
@@ -1723,7 +1781,8 @@ def build_issue(cfg, it, prev_issue, next_issue):
 
     return page_shell(cfg, content, title=it["title"], description=it["summary"],
                       path=it["url"], og_type="article", body_class="page-issue",
-                      extra_head=extra_head)
+                      extra_head=extra_head, search_title=it.get("search_title"),
+                      image=picture)
 
 
 def build_archive(cfg, issues):
@@ -1792,7 +1851,7 @@ def build_archive(cfg, issues):
   %s
 </div>""" % (lede, controls, "".join(sections))
 
-    return page_shell(cfg, content, title="Archive",
+    return page_shell(cfg, content, title="Archive: Parkinson's studies explained",
                       description="Every issue of %s, newest first: newly published "
                                   "Parkinson's research explained in everyday language."
                                   % cfg["title"],
@@ -1824,8 +1883,11 @@ def build_topics_index(cfg, issues):
         '<p class="empty-note">Topics will appear here as issues are published.</p>',
         '<p class="empty-note">Topics appear here once your issues have <code>topics:</code> set.</p>'))
 
-    return page_shell(cfg, content, title="Topics",
-                      description="Browse Parkinson's disease research summaries by topic.",
+    return page_shell(cfg, content, title="Parkinson's research by topic",
+                      description="Parkinson's studies explained in everyday language, sorted "
+                                  "by topic: %s." % ", ".join(sorted(counts, key=str.lower))
+                                  if counts else
+                                  "Browse Parkinson's disease research summaries by topic.",
                       path="/topics/")
 
 
@@ -1841,10 +1903,10 @@ def build_topic_page(cfg, topic, items):
     </div>""" % (
         esc(topic), len(items), "" if len(items) == 1 else "s",
         "".join(issue_card(it) for it in items))
-    return page_shell(cfg, content, title=topic,
-                      description="%s issues about %s, newest first. Newly published "
-                                  "Parkinson's research explained in everyday language."
-                                  % (cfg["title"], topic),
+    return page_shell(cfg, content, title="%s: Parkinson's research explained" % topic,
+                      description="Parkinson's studies filed under %s, explained in everyday "
+                                  "language. The latest issue: %s"
+                                  % (topic, items[0]["title"].rstrip(".") + "."),
                       path="/topics/%s/" % slugify(topic))
 
 
@@ -1900,7 +1962,7 @@ def build_sources_page(cfg, issues):
     </div>""" % (lede, "".join(blocks) or
                  '<p class="empty-note">No studies covered yet.</p>')
 
-    return page_shell(cfg, content, title="Sources",
+    return page_shell(cfg, content, title="Sources: the Parkinson's studies covered",
                       description="Every study covered by %s, with authors, journal and DOI, "
                                   "grouped by the issue that summarized it." % cfg["title"],
                       path="/sources/")
@@ -1953,8 +2015,11 @@ def build_glossary(cfg, entries):
       <p class="no-results" id="gl-no-results" hidden>No terms match that.</p>
     </div>""" % (jump, "".join(blocks))
 
-    return page_shell(cfg, content, title="Glossary",
-                      description="Plain-language definitions of Parkinson's disease research terms.",
+    return page_shell(cfg, content, title="Parkinson's research glossary",
+                      description="Definitions of %d terms that come up in Parkinson's research, "
+                                  "from %s to %s, each with its source."
+                                  % (len(entries), entries[0]["term"].lower(),
+                                     entries[-1]["term"].lower()),
                       path="/glossary/", body_class="page-glossary")
 
 
@@ -2110,6 +2175,9 @@ def generate(check_only=False, quiet=False):
         return _generate(check_only, quiet)
 
 
+PUBLISHED = []          # the issues in the latest build, for draw_missing_cards()
+
+
 def _generate(check_only, quiet):
     global CACHEBUST, SOCIAL_VERSION
     # A fingerprint of the stylesheet and script: readers' browsers fetch them
@@ -2125,6 +2193,7 @@ def _generate(check_only, quiet):
     cfg = load_config()
     glossary_entries = load_glossary()
     issues = unify_topics(load_issues(cfg))
+    PUBLISHED[:] = issues
     pages = load_pages()
     check_art()
 
@@ -2172,11 +2241,14 @@ def _generate(check_only, quiet):
     emit("404.html", build_404(cfg, issues))
     emit("feed.xml", build_feed(cfg, issues))
 
-    urls = [{"path": "/", "lastmod": issues[0]["date"].isoformat() if issues else None},
-            {"path": "/archive/"}, {"path": "/topics/"}, {"path": "/glossary/"},
-            {"path": "/sources/"}]
+    newest = max(last_changed(it) for it in issues).isoformat() if issues else None
+    urls = [{"path": "/", "lastmod": newest}, {"path": "/archive/", "lastmod": newest},
+            {"path": "/topics/", "lastmod": newest}, {"path": "/glossary/"},
+            {"path": "/sources/", "lastmod": newest}]
     urls += [{"path": it["url"], "lastmod": last_changed(it).isoformat()} for it in issues]
-    urls += [{"path": "/topics/%s/" % slugify(t)} for t in topics]
+    urls += [{"path": "/topics/%s/" % slugify(t),
+              "lastmod": max(last_changed(it) for it in items).isoformat()}
+             for t, items in topics.items()]
     urls += [{"path": "/%s/" % p["slug"]} for p in pages]
     if cfg.get("feedback_form_url"):
         urls.append({"path": "/ask/"})
@@ -2418,6 +2490,17 @@ def serve():
 
     code_stamp = [code_stamps()]
 
+    def draw_cards():
+        """Share pictures, drawn in the background. A new one lands in assets/,
+        which the watcher notices and builds in."""
+        def work():
+            try:
+                for name in draw_missing_cards():
+                    print("  Drew a share picture: assets/cards/%s" % name)
+            except Exception as exc:    # a missing picture must never stop the desk
+                print("  Could not draw a share picture (%s)." % exc)
+        threading.Thread(target=work, daemon=True).start()
+
     def watcher():
         last = snapshot()
         while True:
@@ -2439,6 +2522,7 @@ def serve():
                     continue
                 last = now
                 warnings = preview_build()
+                draw_cards()
                 if warnings is not None:
                     stamp = datetime.now().strftime("%H:%M:%S")
                     if warnings:
@@ -2452,6 +2536,7 @@ def serve():
                 print("  Watching for changes hit a problem (%s). Still watching." % exc)
 
     threading.Thread(target=watcher, daemon=True).start()
+    draw_cards()
 
     if "--open" in sys.argv:
         # The port is only known once the socket is bound, so open the browser here.

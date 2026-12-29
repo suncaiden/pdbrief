@@ -1,6 +1,7 @@
 ---
 title: How we read a study
 slug: how-we-read-a-study
+search_title: "How to read a medical study: 9 questions to ask"
 description: "Nine questions we ask about every Parkinson's study, which you can use on any medical research you come across."
 ---
 

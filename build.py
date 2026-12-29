@@ -1237,6 +1237,7 @@ def load_pages():
             "title": str(meta.get("title") or slug.replace("-", " ").title()),
             "slug": slug,
             "description": str(meta.get("description") or ""),
+            "search_title": str(meta.get("search_title") or "").strip(),
             "body": body,
             "meta": meta,
         })
@@ -2031,6 +2032,7 @@ def build_static_page(cfg, page):
         esc(page["title"]), body_html)
     return page_shell(cfg, content, title=page["title"],
                       description=page["description"] or plain_text(page["body"], 200),
+                      search_title=page["search_title"],
                       path="/%s/" % page["slug"])
 
 

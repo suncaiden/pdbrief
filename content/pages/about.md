@@ -28,7 +28,7 @@ PD Brief is for anyone who wants to follow what's new in Parkinson's research wi
 
 ## How studies are chosen
 
-Since there are many more papers than I could ever hope to cover, I look to choose papers that report something new and exciting. Papers I select will come from peer-reviewed journals every time, so every study will be trustworthy.
+Since there are many more papers than I could ever hope to cover, I look to choose papers that report something new and exciting. Papers I select will come from peer-reviewed journals every time, so every study has been checked by other experts before it was published.
 
 ## Editorial policy {#policy}
 

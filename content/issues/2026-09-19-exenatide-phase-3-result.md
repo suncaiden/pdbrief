@@ -13,6 +13,9 @@ papers:
     year: 2025
     doi: "10.1016/S0140-6736(24)02808-3"
     access: "Free abstract"
+corrections:
+  - date: 2026-12-28
+    note: "Corrected the month the paper was flagged from May 2026 to June 2026."
 ---
 
 In 2024, a French trial reported that a drug that is used to treat diabetes appeared to stop symptoms from getting worse, a surprising result considering Parkinson's continually gets worse over time. Optimism for future developments with that class of drug rested on a larger trial of a very similar one, exenatide, which was published in early 2025.

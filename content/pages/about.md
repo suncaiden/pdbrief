@@ -44,4 +44,4 @@ Since there are many more papers than I could ever hope to cover, I look to choo
 
 ## Get in touch
 
-Questions, corrections and suggestions for studies to cover are all welcome. The easiest way to reach me is the [questions page](/ask/), and every message gets read.
+Questions, corrections and suggestions for studies to cover are all welcome. The easiest way to reach me is the [questions page](/ask/), and every message gets read. You can also email me at [caiden.pdbrief@gmail.com](mailto:caiden.pdbrief@gmail.com).

@@ -1006,6 +1006,7 @@
     state.wasPublished = !!(data.file && !data.draft);
     $("btn-rewrite").hidden = !(state.file && !data.draft);
     updateViewLink({ slug: data.slug, title: data.title, draft: data.draft });
+    updateDraftNote();
     renderChips();
     renderPapers();
     autosize(els.title);
@@ -1365,6 +1366,7 @@
       state.replaces = null;
       state.wasPublished = !meta.draft;
       updateViewLink(meta);
+      updateDraftNote();
       if (!quiet) {
         toast(meta.draft ? "Saved as a draft"
                          : res.replaced ? "Published in place of the old version. Push it in GitHub Desktop."
@@ -1420,6 +1422,16 @@
       if (file) localStorage.setItem("pdb-desk-last", file);
       else localStorage.removeItem("pdb-desk-last");
     } catch (e) {}
+  }
+
+  // What the draft switch means right now. Autosave stops once it is off, so say
+  // that Save is the next step.
+  function updateDraftNote() {
+    $("draft-note").textContent = els.draft.checked
+      ? "Nobody can see it until you switch this off."
+      : state.wasPublished
+        ? "This issue is published. Press Save after any change."
+        : "Not published yet. Press Save, then push in GitHub Desktop.";
   }
 
   // "Open the site" becomes "View this issue" once the issue exists as a page.
@@ -1499,6 +1511,7 @@
       els.draft.checked = false;
       return;
     }
+    updateDraftNote();
     markDirty();
   });
   els.title.addEventListener("input", function () { autosize(els.title); });

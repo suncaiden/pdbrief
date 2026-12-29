@@ -324,8 +324,11 @@ def _render_preview(payload):
 
     words = len(re.findall(r"[A-Za-z0-9'-]+", body))
     heads = [h["text"].lower().replace("\u2019", "'") for h in headings]
-    expected = ["what they did", "what they found", "why it matters",
-                "what this doesn't tell us", "what to watch next"]
+    # Each section, and the headings that count as it: the wording is the writer's.
+    expected = [("what they did", r"\bdid\b|\bmethods?\b"),
+                ("what they found", r"\bfound\b|\bresults\b(?! matter)|\bfindings\b"),
+                ("why it matters", r"\bwhy\b.*\bmatters?\b"),
+                ("what this doesn't tell us", r"doesn't (tell|show|mean)|\blimits\b|\blimitations\b")]
 
     # Things a reader would miss, checked on the form fields as well as the text.
     warnings = list(build.WARNINGS)
@@ -365,7 +368,8 @@ def _render_preview(payload):
         "minutes": max(1, round(words / 200.0)),
         "warnings": warnings,
         "headings": [{"text": h["text"], "level": h["level"]} for h in headings],
-        "checklist": [{"section": e, "present": any(e in h for h in heads)} for e in expected],
+        "checklist": [{"section": name, "present": any(re.search(rx, h) for h in heads)}
+                      for name, rx in expected],
     }
 
 

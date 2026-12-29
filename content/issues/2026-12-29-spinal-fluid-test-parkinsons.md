@@ -44,20 +44,20 @@ These were the groups that were tested:
 - people who carried gene variants linked to Parkinson's, such as {{LRRK2}} and {{GBA1}}
 - people in the {{prodromal}} stage: yet to be diagnosed but carrying warning signs such as {{REM sleep behavior disorder}} or a lost sense of smell
 
-Each sample was then scored either positive or negative for the misfolded clumps of protein. Each participant's assay results  were compared to their actual diagnosis.
+Each sample was then scored either positive or negative for the misfolded clumps of protein. Each participant's assay results were compared to their actual diagnosis.
 
 ## The results
 
 | Group tested | Percent who tested positive |
 | --- | --- |
 | Overall diagnosed Parkinson's | 87.7% |
-| Parkinson's w/ reduced sense of smell | 98.6% |
+| Parkinson's w/ reduced sense of smell | 97.2% |
 | Healthy volunteers | 3.7% |
 | Carriers of LRRK2 variants with Parkinson's | 67.5% |
 | Prodromal stage (no diagnosis yet) | 86% (44 of 51) |
 | Gene carriers (no symptoms) | 8% (25 of 310) |
 
-This table shows that the assay is pretty accurate when analyzing participants with typical Parkinson's. In patients with Parkinson's who had lost their sense of smell, it reported correctly a positive 98.6% of  the time.
+This table shows that the assay is pretty accurate when analyzing participants with typical Parkinson's. In patients with Parkinson's who had lost their sense of smell, it reported correctly a positive 97.2% of the time.
 
 This method can also detect the disease prior to a full diagnosis when warning signs are present. Out of 51 people who had {{REM sleep behavior disorder}} or a lost sense of smell without a diagnosis, 44 tested positive, which is around 86%.
 
@@ -69,7 +69,7 @@ Furthermore, this assay method does not measure severity or predict the progress
 
 Finally, there isn't much evidence to show that it works inside an outside environment. Further testing with this method in a research setting is required before trying to reproduce these results in a setting like a hospital or clinic.
 
-## **Why this result matters**
+## Why this result matters
 
 Detecting Parkinson's early is one of the main goals of research in this field.
 

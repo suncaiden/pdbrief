@@ -28,74 +28,56 @@ The test correctly identified 87.7% of people already diagnosed with Parkinson's
 
 In most people with Parkinson's, nerve cells fill with clumps of a protein called {{alpha-synuclein}}. Until recently, these clumps could only be detected through examining the brain after death.
 
-A newer technique called the {{seed amplification assay}} might be a way around that. First, a sample of a patient's spinal fluid is taken. Then, a supply of normal alpha-synuclein protein is added in. If there is any misfolded alpha-synuclein within the sample, it will act as a seed and misfold the added protein sample over and over again until it can be detected within the sample.
+A newer technique called the seed amplification assay might be a way around that. First, a sample of a patient's spinal fluid is taken. Then, a supply of normal alpha-synuclein protein is added in. If there is any misfolded alpha-synuclein within the sample, it will act as a seed and misfold the added protein sample over and over again until it can be detected within the sample.
 
 The goal of this study was to see if this method is reliable enough to be used on a broader scale.
 
 ## What they did
 
-The team used samples taken from the Parkinson's Progression Markers Initiative, an international study that has been collecting fluid, scans, and clinical data from the same participants for years.
+The team used samples from the Parkinson's Progression Markers Initiative, which is a study that has been monitoring data from the same participants over the course of years.
 
-They tested the assay method on 1,123 participants. 1,104 gave a clear result out of this sample, across several groups:
+They tested the assay method on 1,123 participants. 1,104 gave a clear result.
 
-- people clinically diagnosed with Parkinson's
+These were the groups that were tested:
+
+- Diagnosed w/ Parkinson's
 - healthy volunteers
-- people who carried gene varients that are linked to Parkinson's, such as {{LRRK2}} and {{GBA1|GBA1.}}
+- people who carried gene variants linked to Parkinson's, such as {{LRRK2}} and {{GBA1|GBA1.}}
 - people in the {{prodromal}} stage: yet to be diagnosed but carrying warning signs such as {{REM sleep behavior disorder}} or a lost sense of smell
 
-Each sample was then scored either positive or negative, and the results were compared against the information that was previously known about each person. 
+Each sample was then scored either positive or negative for the misfolded clumps of protein. Each participant's assay results  were compared to their actual diagnosis.
 
-## What they found
+## The results
 
-| Group tested | Share who tested positive |
+| Group tested | Percent who tested positive |
 | --- | --- |
 | Overall diagnosed Parkinson's | 87.7% |
-| Diagnosed Parkinson's with reduced sense of smell | 98.6% |
+| Parkinson's w/ reduced sense of smell | 98.6% |
 | Healthy volunteers | 3.7% |
 | Carriers of LRRK2 variants with Parkinson's | 67.5% |
 | Prodromal stage (no diagnosis yet) | 86% (44 of 51) |
 | Gene carriers (no symptoms) | 8% (25 of 310) |
 
-This table shows that the assay is very accurate when analyzing participants with typical Parkinson's. Furthermore, it reported a positive 98.6% of  the time with Parkinson's patients who had also lost their sense of smell. Healthy volunteers had a low false positive rate at around 4%, though some may have been in a very early stage of the disease unbeknownst to the authors of the study at the time. 
+This table shows that the assay is pretty accurate when analyzing participants with typical Parkinson's. In patients with Parkinson's who had lost their sense of smell, it reported correctly a positive 98.6% of  the time.
 
-In addition, this method can detect the disease prior to a full diagnosis when warning signs are present. Out of 51 people who had {{REM sleep behavior disorder}} or a lost sense of smell without a diagnosis, 44 tested positive, which is around 85%. 
-
-That is different from simply carrying a risky gene. Among 310 people who had a Parkinson's-linked gene variant but no symptoms of any kind, only 25, or 8%, tested positive. The assay is not a crystal ball for anyone with a family history. It appears to turn positive somewhere between carrying risk and showing the first subtle signs, which makes *when* it flips the interesting question.
-
-Parkinson's linked to the LRRK2 gene is a different animal. Roughly a third of those people tested negative despite having the disease. That is not a flaw in the test so much as a finding in its own right: it suggests some people arrive at Parkinson's through a route that does not involve the same alpha-synuclein clumping. "Parkinson's disease" may turn out to be several biologically distinct conditions wearing similar clothes.
-
-## Why it matters
-
-The most immediate consequence is for research rather than for the clinic.
-
-Every trial of a {{disease-modifying treatment}} faces the same problem: by the time someone is diagnosed, a large share of their {{dopamine}}-producing cells in the {{substantia nigra}} is already gone. Protecting cells that have already died is not possible. If a biological test can identify people years earlier, trials can start earlier, when there is more left to save.
-
-It also helps with a quieter problem. Some people enrolled in Parkinson's trials do not actually have Parkinson's. They have a condition that resembles it. Those participants dilute the results and can make a working drug look useless. A biological entry test would tighten the enrollment.
-
-:::caution
-This is not yet a test you can ask for at a routine appointment, and it requires a lumbar puncture, a needle into the lower back, which is not a trivial procedure. A positive result in someone without symptoms also raises a hard question with no good answer yet: what do you tell a healthy person whose spinal fluid says a disease is coming, when nothing exists to stop it?
-:::
+This method can also detect the disease prior to a full diagnosis when warning signs are present. Out of 51 people who had {{REM sleep behavior disorder}} or a lost sense of smell without a diagnosis, 44 tested positive, which is around 85%.
 
 ## What this doesn't tell us
 
-This was a {{cohort study}} carried out at a single point in time, not a trial, and that comes with limits.
+This was a {{cohort study}}, not a trial over a long period. This means that there could be different circumstances for each participant in the trial.
 
-It does not measure severity or predict speed. A positive result says misfolded protein is present. It does not say how fast anyone will progress, or how badly they will be affected.
+Furthermore, this assay method does not measure severity or predict the progression of the disease. It labels each result as either positive or negative for protein clumping, but does not provide any other insight for the patient.
 
-It does not prove the prodromal participants will all develop Parkinson's. They have the biological marker and known warning signs. Following them forward over years is the only way to learn what share actually convert, and how long it takes.
+Finally, there is no available evidence to show that it works inside an outside environment. Further testing with this method in a research setting is required before trying to reproduce these results in a setting like a hospital or clinic.
 
-And that group was small. Fifty-one people is enough to be interesting and not enough to be certain. Shift a handful of results either way and 86% becomes 78%, or 94%. Treat it as a direction of travel, not a statistic.
+## **Why this result matters**
 
-Finally, nobody has shown it works outside a research setting yet. The people running these assays were specialists using standardized samples. Reproducing that in ordinary hospital laboratories is a separate undertaking.
+Detecting Parkinson's early is one of the main goals of research in this field.
 
-## What to watch next
+One of the big problems with Parkinson's specifically is that the loss of dopamine-producing cells is subtle. By the time someone is diagnosed, most patients have lost [60%-80%](https://www.ninds.nih.gov/health-information/disorders/parkinsons-disease) of these cells in the substantia nigra region of their brain. The cells that die cannot be repaired/replaced.
 
-Keep an eye on the move away from lumbar punctures. Groups are working on versions of this assay that read skin biopsies, blood, and nasal swabs. A blood-based version would change the picture entirely.
-
-Then there's the follow-up. The prodromal participants who tested positive are being tracked. What happens to them over the next five to ten years is the real test of whether this predicts anything.
-
-Finally, watch how trials change. Expect new studies that require a positive assay to enroll, and expect some earlier failed trials to be reconsidered in light of who was actually in them.
+Therefore, finding a way to detect the disease earlier can help to try and save more of these cells, paving the way for a better and healthier future for many patients.
 
 :::plain
-A laboratory test can now detect the protein damage behind Parkinson's in a sample of spinal fluid, including in people who have not yet been diagnosed. Even though it does not treat anything, it is an important advancement, since finding the disease early is the thing many future treatments will depend on.
+The seed-amplification assay (SAA) can detect the clumping of proteins that is associated with Parkinson's through a small sample of spinal fluid, even for those who have not been diagnosed yet. Even though it does not treat anything, it is an important advancement because early detection of the disease is important for development of future treatments.
 :::
